@@ -78,7 +78,7 @@ export default function Questionnaire({ session }) {
       </aside>
       <main>
         {cur.startsWith('intro:') && (
-          <div className="card qcard">
+          <div className="card qcard qcard-step" key={cur}>
             <div className="qid">Part {'ABCD'.indexOf(cur[6]) + 1} of 4 · about {MODULES[cur[6]].time}</div>
             <h2>{MODULES[cur[6]].title}</h2>
             <p className="muted">{MODULES[cur[6]].blurb}</p>
@@ -86,7 +86,7 @@ export default function Questionnaire({ session }) {
           </div>
         )}
         {q && draft && (
-          <div className="card qcard">
+          <div className="card qcard qcard-step" key={cur}>
             <div className="qid">{q.id} · {MODULES[q.m].title}</div>
             <div className="qtext">{q.text}</div>
             <Input q={q} d={draft} set={setDraft} />

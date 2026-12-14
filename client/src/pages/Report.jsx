@@ -4,12 +4,14 @@ import { getFamily, getSchools } from '../store'
 import { qById, DOMAINS, RATING_LABELS, curName, CURRICULA } from '../data/meta'
 import { runMatch, coverage, confidence, visitChecklist, allIn } from '../logic'
 import { Donut, PALETTE } from '../components/ui'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 const inr = n => '₹' + Number(n).toLocaleString('en-IN')
 const A = (ans, id) => { const a = ans[id]; if (!a || a.miss) return null; return Array.isArray(a.v) ? a.v.join(', ') : a.v }
 const confCls = { High: 'g', Moderate: '', Limited: 'r' }
 
 export default function Report({ session }) {
+  useScrollReveal([])
   const fam = getFamily(session.email)
   if (!fam.done) return <Navigate to="/app" replace />
   const ans = fam.answers
@@ -52,7 +54,7 @@ export default function Report({ session }) {
         <div className="report-intro-stamp"><span>DC</span><small>LOCAL<br/>SCHOOL<br/>GUIDE</small></div>
       </div>
 
-      <div className="report-stat-grid">
+      <div className="report-stat-grid" data-reveal>
         <div className="report-stat"><small>LOCAL PROFILES</small><b>{m.eligible.length}</b><span>schools to explore</span></div>
         <div className="report-stat"><small>QUALITY SCORES</small><b>—</b><span>not invented or inferred</span></div>
         <div className="report-stat"><small>FAMILY ANSWERS</small><b>{cov.pct}%</b><span>{cov.answered} of {cov.eligible} answered</span></div>
@@ -61,7 +63,7 @@ export default function Report({ session }) {
 
       <div className="notice report-notice"><b>How to read this report.</b> School names, programme details and affiliation references are drawn from published sources linked in each profile. Fees, admissions, transport routes, age rules, safeguarding documents and seat availability must be reconfirmed directly with the campus. No parent reviews or Google star ratings are represented as verified evidence.</div>
 
-      <section className="sec report-sec">
+      <section className="sec report-sec" data-reveal>
         <div className="report-section-heading"><div><span className="eyebrow">01 / YOUR FAMILY</span><h2>Your priorities, in one place.</h2></div><Link to="/app/questions" className="text-action noprint">Review answers ↗</Link></div>
         <div className="grid2">
           <div className="card priority-card">
@@ -88,10 +90,10 @@ export default function Report({ session }) {
         {m.excluded.length > 0 && <details className="excluded-list"><summary>Profiles not included in this shortlist ({m.excluded.length})</summary>{m.excluded.map(({s,why})=><p key={s.id}><b>{s.name}</b> — {why.join(' ')}</p>)}</details>}
       </section>
 
-      {selected.length > 0 && <section className="sec compare-section" id="compare">
+      {selected.length > 0 && <section className="sec compare-section" id="compare" data-reveal>
         <div className="report-section-heading"><div><span className="eyebrow">03 / SIDE-BY-SIDE</span><h2>Your comparison board.</h2><p className="muted">A practical comparison of published facts — unknowns remain visible.</p></div><button className="btn ghost sm noprint" onClick={() => setCompareIds([])}>Clear selection</button></div>
         <div className="compare-grid">
-          {selected.map(s => <article className="compare-card" key={s.id}><small>{s.locality}</small><h3>{s.name}</h3><b>{(s.boards || [curName(s.curriculum)]).join(' · ')}</b><p>{s.grades}</p><div className="compare-fact"><span>Annual fees</span><strong>Confirm with school</strong></div><div className="compare-fact"><span>Safety evidence</span><strong>Not reviewed here</strong></div><div className="compare-fact"><span>Age / seats</span><strong>Confirm by grade</strong></div><a href={s.website} target="_blank" rel="noreferrer">Official campus page ↗</a></article>)}
+          {selected.map(s => <article className="compare-card" key={s.id} data-reveal><small>{s.locality}</small><h3>{s.name}</h3><b>{(s.boards || [curName(s.curriculum)]).join(' · ')}</b><p>{s.grades}</p><div className="compare-fact"><span>Annual fees</span><strong>Confirm with school</strong></div><div className="compare-fact"><span>Safety evidence</span><strong>Not reviewed here</strong></div><div className="compare-fact"><span>Age / seats</span><strong>Confirm by grade</strong></div><a href={s.website} target="_blank" rel="noreferrer">Official campus page ↗</a></article>)}
         </div>
       </section>}
 
@@ -102,7 +104,7 @@ export default function Report({ session }) {
 
       <section className="sec report-sec">
         <div className="report-section-heading"><div><span className="eyebrow">05 / VISIT PREPARATION</span><h2>Make every school visit count.</h2></div></div>
-        <div className="visit-grid">{m.eligible.slice(0,3).map(it => <article className="visit-card" key={it.s.id}><small>{it.s.locality}</small><h3>{it.s.name}</h3><ul>{visitChecklist(ans, it).slice(0,5).map((q,i)=><li key={i}>{q}</li>)}</ul><a href={it.s.mapUrl} target="_blank" rel="noreferrer">Open in Google Maps ↗</a></article>)}</div>
+        <div className="visit-grid">{m.eligible.slice(0,3).map(it => <article className="visit-card" key={it.s.id} data-reveal><small>{it.s.locality}</small><h3>{it.s.name}</h3><ul>{visitChecklist(ans, it).slice(0,5).map((q,i)=><li key={i}>{q}</li>)}</ul><a href={it.s.mapUrl} target="_blank" rel="noreferrer">Open in Google Maps ↗</a></article>)}</div>
       </section>
 
       <section className="sec report-sec">
@@ -118,7 +120,7 @@ function SchoolCard({ it, index, ans, cov, selected, onCompare }) {
   const fee = allIn(s)
   const status = s.safetyVerified === true ? 'Safety evidence reviewed' : 'Safety evidence not reviewed'
   return (
-    <article className="card school real-school-card">
+    <article className="card school real-school-card" data-reveal>
       <div className="real-school-top">
         <div className="school-monogram">{s.name.split(' ').map(w => w[0]).slice(0,3).join('')}</div>
         <div className="real-school-title"><div className="badge-row"><span className="pill g">PCMC · {s.locality}</span><span className="pill n">Source-linked profile</span><span className="pill">{status}</span></div><h3>{s.name}</h3><p>{s.address}</p></div>

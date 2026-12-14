@@ -3,8 +3,10 @@ import { Link, useNavigate } from 'react-router-dom'
 import { getFamily, saveFamily } from '../store'
 import { visibleQuestions, coverage, sampleAnswers } from '../logic'
 import { MODULES } from '../data/meta'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export default function ParentHome({ session }) {
+  useScrollReveal([])
   const nav = useNavigate()
   const [fam, setFam] = useState(getFamily(session.email))
   const cov = coverage(fam.answers)
@@ -34,17 +36,17 @@ export default function ParentHome({ session }) {
       <div className="dashboard-head"><div><span className="eyebrow">YOUR FAMILY WORKSPACE</span><h1>Welcome, {session.label}.</h1><p>One step at a time. Your answers save automatically as you go.</p></div><span className="dashboard-tag">PUNE + PCMC PILOT</span></div>
       <div className="dashboard-grid">
         <section className="dashboard-main">
-          <article className="progress-card">
+          <article className="progress-card" data-reveal>
             <div className="progress-card-top"><div><span className="eyebrow">YOUR SCHOOL SEARCH</span><h2>{fam.done ? 'Your sample report is ready' : count ? 'Pick up where you left off' : 'Let’s get started'}</h2><p>{fam.done ? 'Revisit your answers or open your report.' : 'A guided set of questions helps organise the details that matter to your family.'}</p></div><div className="progress-number"><b>{cov.pct}%</b><small>complete</small></div></div>
             <div className="progress-track"><i style={{ width: cov.pct + '%' }} /></div>
             <div className="progress-meta"><span>{cov.answered} of {cov.eligible} eligible questions answered</span><span>About 15 minutes</span></div>
             <div className="progress-actions">{fam.done && <Link to="/app/report" className="btn ghost">Open report</Link>}<Link to="/app/questions" className="btn">{count ? 'Continue assessment' : 'Start assessment'} <span>→</span></Link></div>
           </article>
-          <article className="module-card"><div className="module-heading"><div><span className="eyebrow">THE JOURNEY</span><h2>What we’ll explore</h2></div><span className="muted small">4 short sections</span></div><div className="module-list">{Object.entries(MODULES).map(([k,m],i)=><div className="module-item" key={k}><span className="module-index">0{i+1}</span><div><b>{m.title}</b><small>{m.blurb}</small></div><span className="module-time">{m.time}</span></div>)}</div></article>
+          <article className="module-card" data-reveal><div className="module-heading"><div><span className="eyebrow">THE JOURNEY</span><h2>What we’ll explore</h2></div><span className="muted small">4 short sections</span></div><div className="module-list">{Object.entries(MODULES).map(([k,m],i)=><div className="module-item" key={k}><span className="module-index">0{i+1}</span><div><b>{m.title}</b><small>{m.blurb}</small></div><span className="module-time">{m.time}</span></div>)}</div></article>
         </section>
         <aside className="dashboard-side">
-          <article className="sample-card"><span className="sample-spark">✳</span><span className="eyebrow">TAKE A QUICK LOOK</span><h3>See a completed example.</h3><p>Explore a sample family report using source-linked school profiles from PCMC.</p><button className="btn amber" onClick={sample}>View sample report <span>→</span></button><small>Uses public school information; fees and verification gaps are labelled.</small></article>
-          <article className="privacy-card"><span className="privacy-icon">◈</span><h3>Your information stays local</h3><p>This demonstration uses browser storage only. Do not enter real child or sensitive family information.</p></article>
+          <article className="sample-card" data-reveal><span className="sample-spark">✳</span><span className="eyebrow">TAKE A QUICK LOOK</span><h3>See a completed example.</h3><p>Explore a sample family report using source-linked school profiles from PCMC.</p><button className="btn amber" onClick={sample}>View sample report <span>→</span></button><small>Uses public school information; fees and verification gaps are labelled.</small></article>
+          <article className="privacy-card" data-reveal><span className="privacy-icon">◈</span><h3>Your information stays local</h3><p>This demonstration uses browser storage only. Do not enter real child or sensitive family information.</p></article>
           {count > 0 && <button className="link small clear-answers" onClick={reset}>Clear all answers</button>}
         </aside>
       </div>

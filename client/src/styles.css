@@ -455,3 +455,41 @@ a,button,.card,.local-school-tile,.pillar-card,.journey-card{transition:transfor
 @media(max-width:390px){.local-school-grid{grid-template-columns:1fr}.school-fact-grid{grid-template-columns:1fr}.school-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 @media print{.school-tools,.school-actions,.report-actions,.top,.site-footer{display:none!important}.report-page{max-width:none;padding:0}.report-intro,.report-stat,.real-school-card,.compare-card,.visit-card{box-shadow:none;break-inside:avoid}.school-sources{display:block}.report-hero{padding-top:10px}}
+
+
+/* Motion system: route entry, scroll reveals, and small interaction feedback */
+@keyframes page-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes question-enter{0%{opacity:0;transform:translateY(15px) scale(.992)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes soft-pop{0%{transform:scale(.97)}65%{transform:scale(1.025)}100%{transform:scale(1)}}
+.q-layout{animation:page-enter .45s ease both}
+.qcard-step{animation:question-enter .34s cubic-bezier(.2,.7,.2,1) both}
+.qcard-step .qtext{animation:page-enter .4s .05s both}
+.qcard-step .opts .opt{animation:page-enter .36s both;animation-delay:calc(var(--option-index,0)*35ms)}
+.qcard-step .opts .opt:nth-child(1){--option-index:1}.qcard-step .opts .opt:nth-child(2){--option-index:2}.qcard-step .opts .opt:nth-child(3){--option-index:3}.qcard-step .opts .opt:nth-child(4){--option-index:4}.qcard-step .opts .opt:nth-child(5){--option-index:5}.qcard-step .opts .opt:nth-child(6){--option-index:6}.qcard-step .opts .opt:nth-child(7){--option-index:7}.qcard-step .opts .opt:nth-child(8){--option-index:8}
+.opt{transition:transform .2s cubic-bezier(.2,.7,.2,1),border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.opt:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(23,72,61,.07)}
+.opt.on{animation:soft-pop .25s ease}
+.opt.on .mk::after{animation:page-enter .18s ease both}
+.module-link{transition:background .2s ease,transform .2s ease}
+.module-link:hover{transform:translateX(3px)}
+.module-progress i{transition:width .55s cubic-bezier(.2,.7,.2,1)}
+.progress-track i{transition:width .85s cubic-bezier(.2,.7,.2,1)}
+.progress-number b{display:inline-block;animation:soft-pop .35s ease}
+.dashboard-wrap{animation:page-enter .45s ease both}
+.auth-page{animation:page-enter .5s ease both}
+.consent-card{animation:page-enter .5s ease both}
+[data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].is-visible{opacity:1;transform:translateY(0)}
+[data-reveal]:nth-child(2){transition-delay:70ms}
+[data-reveal]:nth-child(3){transition-delay:130ms}
+[data-reveal]:nth-child(4){transition-delay:190ms}
+.real-school-card[data-reveal],.compare-card[data-reveal],.visit-card[data-reveal]{transition-duration:.55s}
+.real-school-card .school-monogram{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.real-school-card:hover .school-monogram{transform:rotate(-7deg) scale(1.04)}
+.compare-toggle{transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.compare-toggle:active{transform:scale(.98)}
+.school-sources summary{cursor:pointer;transition:color .2s ease}
+.school-sources[open] summary{color:#267160}
+.school-sources ul li{animation:page-enter .3s both}
+.btn:focus-visible,.opt:focus-visible,.module-link:focus-visible{outline:3px solid #e9b95f;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}.q-layout,.qcard-step,.qcard-step .qtext,.qcard-step .opts .opt,.dashboard-wrap,.auth-page,.consent-card{animation:none!important}.opt.on,.opt.on .mk::after{animation:none!important}}
