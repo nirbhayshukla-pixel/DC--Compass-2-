@@ -2,7 +2,8 @@
 
 ## Phase 0 — Foundation (current)
 - [x] Capture product brief, decisions, architecture direction, data contracts, engine rules, questionnaire plan, parallel workflow.
-- [x] Confirm pilot geography: Pune + PCMC (14 Dec 2026).\n- [ ] Confirm grade scope, safety verification policy and remaining client requirements.
+- [x] Confirm pilot geography: Pune + PCMC (14 Dec 2026).
+- [ ] Confirm grade scope, safety verification policy and remaining client requirements.
 - [ ] Obtain approved logo, brand guide and client discussion notes.
 - [ ] Agree route map, schema version and shared UI contracts.
 - [ ] Add automated test tooling and baseline build checks.
