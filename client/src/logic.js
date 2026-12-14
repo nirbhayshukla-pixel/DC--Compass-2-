@@ -72,7 +72,7 @@ export function runMatch(ans, schools) {
   schools.forEach(s => {
     const why = []
     if (s.safetyVerified === false || s.recognised === false) why.push('A required baseline check has failed or is not verified. This campus is not included in the shortlist.')
-    if (session && !session.startsWith('Other') && !s.sessions.includes(session)) why.push(`No admissions listed for ${session}.`)
+    if (s.sessionsVerified === true && session && !session.startsWith('Other') && !s.sessions.includes(session)) why.push(`No admissions listed for ${session}.`)
 
     let ageStatus = 'Check with the school'
     const age = ageOnCutoff(dob, session, s)
@@ -83,7 +83,7 @@ export function runMatch(ans, schools) {
     }
 
     if (!openFormat && !s.formats.some(f => formats.includes(f))) why.push('Offers none of the school formats you would consider.')
-    const missingLang = needLangs.filter(l => !s.commLanguages.includes(l))
+    const missingLang = s.commLanguagesKnown === true ? needLangs.filter(l => !s.commLanguages.includes(l)) : []
     if (missingLang.length) why.push(`Cannot yet communicate with parents in ${missingLang.join(', ')}.`)
     if (must.includes('Transport available') && !s.transportAvail) why.push('No school transport (you marked transport as a must-have).')
     if (must.includes('Specific accessibility or learning support') && !s.inclusion) why.push('No verified accessibility or learning support (you marked it a must-have).')
