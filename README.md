@@ -62,6 +62,7 @@ The production build is written to `client/dist`. Netlify configuration is in `n
 - `client/src/engine/recommend.js` — standalone evidence-aware recommendation engine (under review; not wired to the UI yet)
 - `client/test/` — contract and engine regression tests
 - `docs/` — product decisions, architecture, data contracts, roadmap and collaboration guidance
+- `PRESENTATION_RUNBOOK.md` — suggested walkthrough and demo guardrails
 
 ## Important production gaps
 
