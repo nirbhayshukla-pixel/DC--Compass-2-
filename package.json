@@ -7,7 +7,8 @@
     "dev": "vite client",
     "build": "vite build client",
     "preview": "vite preview client",
-    "test:contracts": "node --test client/test/contracts.test.js"
+    "test:contracts": "node --test client/test/contracts.test.js",
+    "test:engine": "node --test client/test/recommend.test.js"
   },
   "dependencies": {
     "react": "^18.3.1",
