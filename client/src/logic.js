@@ -51,7 +51,7 @@ export function ageOnCutoff(dob, session, s) {
 }
 
 // ---------- Stage 1: hard filters. Stage 2: demo fit. ----------
-export function allIn(s) { return (Number(s.tuition) || 0) + (Number(s.otherFees) || 0) }
+export function allIn(s) {\n  if (s.tuition == null || s.otherFees == null || !Number.isFinite(Number(s.tuition)) || !Number.isFinite(Number(s.otherFees))) return null\n  return Number(s.tuition) + Number(s.otherFees)\n}
 
 export function runMatch(ans, schools) {
   const max = budgetMax(ans)
@@ -68,7 +68,7 @@ export function runMatch(ans, schools) {
 
   schools.forEach(s => {
     const why = []
-    if (!s.safetyVerified || !s.recognised) why.push('Baseline safety or recognition is not verified. This check applies to every school.')
+    if (s.safetyVerified === false || s.recognised === false) why.push('A required baseline check has failed or is not verified. This campus is not included in the shortlist.')
     if (session && !session.startsWith('Other') && !s.sessions.includes(session)) why.push(`No admissions listed for ${session}.`)
 
     let ageStatus = 'Check with the school'
@@ -87,7 +87,7 @@ export function runMatch(ans, schools) {
 
     const cost = allIn(s)
     let overBudget = false
-    if (max != null && cost > max) {
+    if (max != null && cost != null && cost > max) {
       overBudget = true
       if (d04 === 1 && cost <= max * 1.1) { /* within small stretch */ }
       else if (d04 === 2) { /* shown separately */ }
@@ -101,7 +101,7 @@ export function runMatch(ans, schools) {
     DOMAINS.forEach(d => { const v = s.ratings[d.key]; if (v != null) { num += w[d.key] * (v / 5); den += w[d.key]; assessedW += w[d.key] } })
     const fit = den > 0 ? Math.round((num / den) * 100) : null
     const evidencePct = Math.round(assessedW * 100)
-    const item = { s, fit, evidencePct, ageStatus, cost, overBudget }
+    const item = { s, fit, evidencePct, ageStatus, cost, overBudget, feeUnknown: cost == null, verificationPending: s.safetyVerified !== true || s.recognised !== true }
     ;(overBudget && d04 === 2 ? stretch : eligible).push(item)
   })
   const byFit = (a, b) => (b.fit ?? -1) - (a.fit ?? -1)
