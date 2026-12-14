@@ -628,3 +628,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Dream Catalyzer mascot integration */
+.mascot-hero{position:relative;display:grid;place-items:center;min-height:480px;isolation:isolate}
+.mascot-glow{position:absolute;width:min(88%,390px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e4f3d8 0%,#edf4e8 48%,rgba(237,244,232,0) 72%);z-index:-1}
+.mascot-hero-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,370px);min-height:430px;padding:16px 22px 20px;background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(246,250,243,.9));border:1px solid rgba(50,115,65,.13);border-radius:34px;box-shadow:0 24px 70px rgba(34,88,49,.12)}
+.dc-mascot-hero{display:block;width:min(100%,300px);height:auto;overflow:visible;filter:drop-shadow(0 12px 12px rgba(25,77,42,.09));animation:mascot-arrive .8s cubic-bezier(.2,.8,.2,1) both}
+.mascot-caption{display:grid;gap:4px;text-align:center;color:#174b40;margin-top:-2px}
+.mascot-caption b{font:700 1.05rem Fraunces,Georgia,serif}
+.mascot-caption small{font-size:.78rem;color:#64736b}
+.mascot-wave{transform-box:fill-box;transform-origin:15% 85%;animation:mascot-wave 2.8s ease-in-out infinite}
+.mascot-star{transform-box:fill-box;transform-origin:center;animation:mascot-twinkle 3.4s ease-in-out infinite}
+.mascot-float-note{position:absolute;display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(255,255,255,.96);border:1px solid #e0e9dd;border-radius:15px;box-shadow:0 10px 30px rgba(25,68,43,.1);animation:mascot-float 5s ease-in-out infinite}
+.mascot-float-note>span{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#edf5e7;color:#398b48;font-size:1rem}
+.mascot-float-note div{display:grid;gap:2px}.mascot-float-note b{font-size:.75rem;color:#234c37}.mascot-float-note small{font-size:.65rem;color:#6b7c70}
+.mascot-note-one{top:13%;right:-2%;animation-delay:-1.4s}.mascot-note-two{bottom:12%;left:-3%;animation-delay:-3s}
+@keyframes mascot-wave{0%,72%,100%{transform:rotate(0)}78%,86%{transform:rotate(-9deg)}82%,90%{transform:rotate(8deg)}}
+@keyframes mascot-twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.07) rotate(7deg)}}
+@keyframes mascot-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes mascot-arrive{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){.mascot-hero{min-height:390px;margin-top:4px}.mascot-hero-card{width:min(82%,340px);min-height:365px;padding:10px 16px 16px}.dc-mascot-hero{width:min(100%,250px)}.mascot-note-one{right:-1%;top:8%}.mascot-note-two{left:-1%;bottom:7%}}
+@media(max-width:480px){.mascot-hero{min-height:350px}.mascot-hero-card{width:78%;min-height:330px}.dc-mascot-hero{width:min(100%,220px)}.mascot-float-note{padding:8px 10px;gap:7px}.mascot-float-note small{display:none}.mascot-note-one{right:-2%}.mascot-note-two{left:-2%}}
+@media(prefers-reduced-motion:reduce){.dc-mascot-hero,.mascot-wave,.mascot-star,.mascot-float-note{animation:none!important}}
