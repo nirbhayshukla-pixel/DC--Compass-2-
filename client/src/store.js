@@ -37,3 +37,9 @@ export const getSchools = () => {
 }
 export const saveSchools = s => set('dc_schools', s)
 export const resetSchools = () => localStorage.removeItem('dc_schools')
+
+const parentKey = (email, suffix) => 'dc_parent_' + encodeURIComponent(email || 'guest') + '_' + suffix
+export const getShortlist = email => get(parentKey(email, 'shortlist'), [])
+export const saveShortlist = (email, ids) => set(parentKey(email, 'shortlist'), [...new Set(ids)])
+export const getVisitNotes = email => get(parentKey(email, 'visit_notes'), {})
+export const saveVisitNote = (email, schoolId, note) => { const notes = getVisitNotes(email); const next = { ...notes, [schoolId]: note }; set(parentKey(email, 'visit_notes'), next); return next }

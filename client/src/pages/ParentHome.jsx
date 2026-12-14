@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { getFamily, saveFamily } from '../store'
+import { getFamily, saveFamily, getShortlist, getSchools, getVisitNotes } from '../store'
 import { visibleQuestions, coverage, sampleAnswers } from '../logic'
 import { MODULES } from '../data/meta'
 import { useScrollReveal } from '../hooks/useScrollReveal'
@@ -9,6 +9,9 @@ export default function ParentHome({ session }) {
   useScrollReveal([])
   const nav = useNavigate()
   const [fam, setFam] = useState(getFamily(session.email))
+  const [shortlist] = useState(() => getShortlist(session.email))
+  const [visitNotes] = useState(() => getVisitNotes(session.email))
+  const savedSchools = getSchools().filter(s => shortlist.includes(s.id))
   const cov = coverage(fam.answers)
   const total = visibleQuestions(fam.answers).length
   const count = Object.keys(fam.answers).length
@@ -44,6 +47,7 @@ export default function ParentHome({ session }) {
           </article>
           <article className="module-card" data-reveal><div className="module-heading"><div><span className="eyebrow">THE JOURNEY</span><h2>What we’ll explore</h2></div><span className="muted small">4 short sections</span></div><div className="module-list">{Object.entries(MODULES).map(([k,m],i)=><div className="module-item" key={k}><span className="module-index">0{i+1}</span><div><b>{m.title}</b><small>{m.blurb}</small></div><span className="module-time">{m.time}</span></div>)}</div></article>
         </section>
+        <section className="card parent-shortlist-card" data-reveal><div className="module-heading"><div><span className="eyebrow">YOUR SAVED CAMPUSES</span><h2>Your shortlist</h2></div><span className="dashboard-tag">{shortlist.length} saved</span></div>{savedSchools.length ? <><div className="parent-shortlist-list">{savedSchools.map(s => <article key={s.id}><div><b>{s.name}</b><small>{s.locality} · {(s.boards || []).join(' / ')}</small>{visitNotes[s.id] && <span className="small muted">Visit notes saved</span>}</div><a href={s.website} target="_blank" rel="noreferrer">Official site ↗</a></article>)}</div><Link to="/app/report" className="btn ghost sm">Open shortlist & visit planner →</Link></> : <div className="shortlist-empty"><p>Save campuses from your report to collect them here and keep visit notes together.</p><Link to="/app/report" className="btn ghost sm">Explore school profiles →</Link></div>}</section>
         <aside className="dashboard-side">
           <article className="sample-card" data-reveal><span className="sample-spark">✳</span><span className="eyebrow">TAKE A QUICK LOOK</span><h3>See a completed example.</h3><p>Explore a sample family report using source-linked school profiles from PCMC.</p><button className="btn amber" onClick={sample}>View sample report <span>→</span></button><small>Uses public school information; fees and verification gaps are labelled.</small></article>
           <article className="privacy-card" data-reveal><span className="privacy-icon">◈</span><h3>Your information stays local</h3><p>This demonstration uses browser storage only. Do not enter real child or sensitive family information.</p></article>
