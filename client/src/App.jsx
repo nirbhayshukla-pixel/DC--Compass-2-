@@ -17,7 +17,7 @@ export default function App() {
   const logout = () => { setSession(null); setS(null); nav('/') }
   const Guard = ({ role, children }) => (session?.role === role ? children : <Navigate to={role === 'admin' ? '/admin/login' : '/login'} replace />)
   return (
-    <>
+    <div className="app-shell">
       <Topbar session={session} onLogout={logout} />
       <Routes>
         <Route path="/" element={<Landing />} />
@@ -30,7 +30,7 @@ export default function App() {
         <Route path="/admin/schools/:id" element={<Guard role="admin"><AdminSchoolEdit /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <footer className="wrap">DC School Compass · Demo build · Sample schools are fictional · Data stays in this browser only</footer>
-    </>
+      <footer className="site-footer"><div className="wrap"><span>Dream Catalyzer · School Navigator</span><span>Pune + PCMC pilot · Sample school records are fictional</span></div></footer>
+    </div>
   )
 }
