@@ -26,7 +26,7 @@ export default function Report({ session }) {
       <div className="rep-head">
         <div style={{ flex: 1, minWidth: 260 }}>
           <span className="pill">Demo report · sample schools</span>
-          <h1 style={{ margin: '12px 0 4px', fontSize: 'clamp(1.9rem,4vw,2.6rem)' }}>School Compass report</h1>
+          <h1 style={{ margin: '12px 0 4px', fontSize: 'clamp(1.9rem,4vw,2.6rem)' }}>School Navigator report</h1>
           <p className="muted">{session.label} · Admission {ans.A02?.v || '—'} · {loc ? `${loc.locality}, ${loc.city}` : 'location not given'} · {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
         </div>
         <div className="noprint" style={{ display: 'flex', gap: 8 }}>
@@ -35,7 +35,7 @@ export default function Report({ session }) {
         </div>
       </div>
 
-      <div className="notice">This is a <b>decision-support report</b>, not a ranking of schools or a test of your child. Scores below are <b>illustrative demo values</b> on fictional schools.</div>
+      <div className="notice">This is a <b>demonstration report</b>, not a production recommendation or a ranking of schools. Every school record and rating below is <b>fictional sample data</b>; do not use it to make an admission decision.</div>
 
       <div className="grid3">
         <div className="card stat"><b>{m.eligible.length}</b>campuses meet all your hard filters</div>
@@ -108,7 +108,7 @@ export default function Report({ session }) {
             <li>Visit your top 2–3 campuses with the checklists above.</li>
             <li>Ask each school to confirm the Class 1 age cut-off and the full annual fee in writing.</li>
             <li>Compare notes together. Where you disagree, that’s a conversation, not an error.</li>
-            {ans.D07?.v?.startsWith('Yes') && <li>You asked for a private conversation about support needs. A counsellor will contact you.</li>}
+            {ans.D07?.v?.startsWith('Yes') && <li>You indicated that you may want a private conversation about support needs. This demo does not send a contact request; a staffed follow-up process must be in place before this can be offered in a live service.</li>}
           </ol>
           <p className="muted small" style={{ margin: '16px 0 0' }}>{DEMO_SCORE_NOTE}</p>
         </div>
@@ -129,7 +129,7 @@ function SchoolCard({ it, rank, ans, cov, stretch }) {
           <div className="badge-row">
             {s.partner && <span className="pill">Partner school</span>}
             {s.demo && <span className="pill n">Sample data</span>}
-            <span className={'pill ' + confCls[conf]}>{conf} confidence</span>
+            <span className={'pill ' + confCls[conf]}>{conf} coverage</span>
           </div>
         </div>
         <div style={{ textAlign: 'center' }}><Ring value={it.fit} /><div className="small muted">demo fit</div></div>
@@ -154,7 +154,7 @@ function SchoolCard({ it, rank, ans, cov, stretch }) {
               <div className="row"><span>{d.label}</span><span>{v == null ? 'Not assessed' : RATING_LABELS[v]}</span></div>
               <div className="seg">{[1, 2, 3, 4, 5].map(n => <i key={n} className={v >= n ? 'f' : ''} />)}</div>
             </div>) })}
-          <p className="small muted" style={{ margin: '8px 0 0' }}>Evidence covers {it.evidencePct}% of what you weighted.</p>
+          <p className="small muted" style={{ margin: '8px 0 0' }}>Sample ratings are present for {it.evidencePct}% of the weighted areas. This is data completeness, not verified school quality.</p>
         </div>
       </div>
       <details><summary>Your visit checklist for this campus</summary><ul>{visitChecklist(ans, it).map((t, i) => <li key={i} className="small">{t}</li>)}</ul></details>
