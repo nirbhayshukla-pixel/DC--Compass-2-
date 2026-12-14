@@ -32,7 +32,7 @@ export default function AdminSchools() {
               return <tr key={s.id}>
                 <td><b>{s.name}</b><div className="muted small">{s.campus === s.locality || !s.locality ? s.campus : `${s.campus} · ${s.locality}`}</div></td>
                 <td>{curName(s.curriculum)}</td>
-                <td><b>₹{allIn(s).toLocaleString('en-IN')}</b><div className="muted small">{s.feeYear || 'Fee year not set'}</div></td>
+                <td><b>{allIn(s) == null ? 'Not published' : '₹' + allIn(s).toLocaleString('en-IN')}</b><div className="muted small">{s.feeYear || 'Fee year not set'}</div></td>
                 <td><span className={'pill ' + (n === 6 ? 'g' : 'n')}>{n} / 6</span></td>
                 <td><div className="badge-row admin-status">{s.demo && <span className="pill n">Sample</span>}{!s.safetyVerified && <span className="pill r">Safety pending</span>}{!s.recognised && <span className="pill r">Recognition pending</span>}{!s.demo && s.safetyVerified && s.recognised && <span className="pill g">Baseline checked</span>}</div></td>
                 <td className="admin-row-actions"><button className="btn ghost sm" onClick={() => nav('/admin/schools/' + s.id)}>Edit record</button><button className="link small" onClick={() => del(s.id)}>Delete</button></td>
@@ -43,7 +43,7 @@ export default function AdminSchools() {
         </table>
       </div>
       <div className="admin-footer-actions"><p className="small muted">Changes are saved only in this browser and do not update a shared directory.</p><button className="link small" onClick={reset}>Restore original PCMC school profiles</button></div>
-      <div className="admin-demo-note"><b>Demonstration data</b><span>Sample records and ratings are fictional. Do not treat them as verified information about real schools.</span></div>
+      <div className="admin-demo-note"><b>Research starter set</b><span>School facts link to public school / board sources. Unknown fees, routes, age rules and safety evidence must be verified before publication.</span></div>
     </div>
   )
 }
