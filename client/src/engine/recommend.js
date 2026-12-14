@@ -123,8 +123,11 @@ function evaluateBudget(family, school, config) {
   if (typeof budget.amount !== "number" || !Number.isFinite(budget.amount) || budget.amount < 0) {
     return reason("BUDGET_INPUT_INVALID", "unconfirmed", "constraints.annualBudgetINR");
   }
+  if (typeof budget.includesTransport !== "boolean") {
+    return reason("BUDGET_SCOPE_UNSPECIFIED", "unconfirmed", "constraints.annualBudgetINR.includesTransport");
+  }
   const paths = ["fees.tuitionAnnualINR", "fees.mandatoryAnnualFeesINR"];
-  if (budget.includesTransport === true) paths.push("fees.transportAnnualINR");
+  if (budget.includesTransport) paths.push("fees.transportAnnualINR");
   const items = paths.map(path => ({ path, ...readFact(school, path, config.asOf) }));
   const year = readFact(school, "fees.feeYear", config.asOf);
   const unknown = items.filter(item => item.status !== "verified");
@@ -185,6 +188,7 @@ function evaluatePreferences(family, school, config) {
       if (fact.status !== "verified") {
         const row = { key, domain, value, priority, outcome: "unknown", weight, status: fact.status, source: fact.fact?.source ?? null };
         rows.push(row);
+        exclusions.push(reason(fact.status === "stale" ? "PREFERENCE_FACT_STALE" : "PREFERENCE_FACT_UNCONFIRMED", "unconfirmed", path, fact.fact?.source ?? null, { id: key }));
         if (priority === "must_have") exclusions.push(reason("MUST_HAVE_UNCONFIRMED", "unconfirmed", path, fact.fact?.source ?? null, { id: key }));
         continue;
       }
