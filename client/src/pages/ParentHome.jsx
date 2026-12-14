@@ -6,7 +6,7 @@ import { MODULES } from '../data/meta'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export default function ParentHome({ session }) {
-  useScrollReveal([famDoneKey(session.email)])
+  useScrollReveal([])
   const nav = useNavigate()
   const [fam, setFam] = useState(getFamily(session.email))
   const cov = coverage(fam.answers)
