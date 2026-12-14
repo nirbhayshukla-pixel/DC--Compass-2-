@@ -10,9 +10,10 @@ This repository currently contains a **demonstration build**. It is suitable for
 
 | Area | Current state |
 |---|---|
-| Public landing and product identity | Presentation-ready UI in progress |
+| Public landing and product identity | Responsive brand-system refinement in progress; mascot asset pending integration |
 | Parent journey | Consent, questionnaire, autosave, review and sample report |
 | School report | Source-linked PCMC school profiles; no quality ranking or invented ratings |
+| Board and curriculum guide | Parent-facing overview for Maharashtra SSC, CBSE, CISCE, Cambridge and IB; verify each campus offering |
 | School data workspace | Local-browser demo CRUD |
 | Recommendation engine | Evidence-aware deterministic engine under review; not yet connected to the parent report |
 | Data and authentication | Browser localStorage only; not production security |
@@ -50,6 +51,9 @@ The production build is written to `client/dist`. Netlify configuration is in `n
 ## Project structure
 
 - `client/src/pages/Landing.jsx` — public landing page
+- `client/src/pages/BoardGuide.jsx` — board and curriculum orientation guide
+- `client/src/data/curricula.js` — parent-facing curriculum pathway summaries and official references
+- `docs/REGIONAL_EXPANSION_PLAN.md` — location, campus-offering and multi-region expansion model
 - `client/src/pages/Auth.jsx` — parent and school-data-team demo entry
 - `client/src/pages/ParentHome.jsx` — parent workspace and consent
 - `client/src/pages/Questionnaire.jsx` — guided family questionnaire

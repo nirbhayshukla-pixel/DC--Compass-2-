@@ -16,4 +16,5 @@ jobs:
       - run: npm run test:contracts
       - run: npm run test:pcmc
       - run: npm run test:engine --if-present
+      - run: npm run test:curricula
       - run: npm run build

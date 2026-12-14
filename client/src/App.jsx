@@ -9,6 +9,7 @@ import Questionnaire from './pages/Questionnaire'
 import Report from './pages/Report'
 import AdminSchools from './pages/AdminSchools'
 import AdminSchoolEdit from './pages/AdminSchoolEdit'
+import BoardGuide from './pages/BoardGuide'
 
 export default function App() {
   const [session, setS] = useState(getSession())
@@ -21,6 +22,7 @@ export default function App() {
       <Topbar session={session} onLogout={logout} />
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/boards" element={<BoardGuide />} />
         <Route path="/login" element={<Auth role="parent" onLogin={login} />} />
         <Route path="/admin/login" element={<Auth role="admin" onLogin={login} />} />
         <Route path="/app" element={<Guard role="parent"><ParentHome session={session} /></Guard>} />
@@ -30,7 +32,7 @@ export default function App() {
         <Route path="/admin/schools/:id" element={<Guard role="admin"><AdminSchoolEdit /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <footer className="site-footer"><div className="wrap"><span>Dream Catalyzer · School Navigator</span><span>Pune + PCMC pilot · Sample school records are fictional</span></div></footer>
+      <footer className="site-footer"><div className="wrap"><span>Dream Catalyzer · School Navigator</span><span>Pune + PCMC pilot · Source-linked campus profiles · Confirm details with each school</span></div></footer>
     </div>
   )
 }
