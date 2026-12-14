@@ -24,7 +24,7 @@ export default function Landing() {
             <p className="lead">A calmer, clearer way for families to discover schools around Pune and PCMC — guided by your priorities, grounded in real campus information.</p>
             <div className="hero-actions">
               <Link to="/login" className="btn">Build your school shortlist <span aria-hidden="true">→</span></Link>
-              <Link to="/login" className="text-action">Explore a sample report <span>↗</span></Link>
+              <Link to="/boards" className="text-action">Understand boards & curricula <span>↗</span></Link>
             </div>
             <div className="hero-proof"><span><b>01</b> Parent-led</span><span><b>02</b> Local-first</span><span><b>03</b> Evidence-visible</span></div>
           </div>
@@ -44,7 +44,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="local-schools-section reveal-up">
+        <section className="local-schools-section reveal-up" id="school-directory">
           <div className="local-section-head"><div><span className="eyebrow">START CLOSE TO HOME</span><h2>A first look at PCMC schools.</h2></div><p>Explore public information from real school and official board sources. Profiles are a starting point — not endorsements or rankings.</p></div>
           <div className="local-school-grid">
             {schools.map((s, i) => <article className="local-school-tile" key={s.name} style={{ '--tile-index': i }}>
@@ -52,6 +52,20 @@ export default function Landing() {
             </article>)}
           </div>
           <p className="source-caption">School names and listed pathways are sourced from school websites and CBSE public disclosures. Fees, routes, seats and safety documents need campus-level confirmation.</p>
+        </section>
+
+        <section className="board-intro-section reveal-up" aria-labelledby="board-intro-title">
+          <div className="board-intro-copy">
+            <span className="eyebrow">BEFORE YOU CHOOSE A SCHOOL</span>
+            <h2 id="board-intro-title">First understand the learning pathway.</h2>
+            <p>SSC, CBSE, ICSE, Cambridge and IB are not interchangeable labels. Explore what each pathway is, what varies by school, and which questions to ask before deciding.</p>
+            <Link to="/boards" className="btn">Explore boards & curricula <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className="board-intro-points">
+            <div><b>01</b><span>Understand the pathway</span></div>
+            <div><b>02</b><span>Compare the actual school</span></div>
+            <div><b>03</b><span>Check the fit for your family</span></div>
+          </div>
         </section>
 
         <section className="trust-strip" aria-label="Product principles">
