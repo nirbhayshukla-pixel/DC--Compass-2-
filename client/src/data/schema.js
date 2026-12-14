@@ -80,7 +80,7 @@ export function validateFamilyProfile(profile) {
       const priorities = languageItem ? LANGUAGE_PRIORITIES : PREFERENCE_PRIORITIES;
       if (!isObject(item) || typeof value !== "string" || !value.trim()) errors.push(err("preferences." + key + "[" + index + "]", "invalid_preference", languageItem ? "Language preference needs a non-empty language." : "Preference needs a non-empty string value."));
       else if (!priorities.includes(item.priority)) errors.push(err("preferences." + key + "[" + index + "].priority", "invalid_priority", "Unsupported preference priority."));
-      if (languageItem && item.acceptableDelivery !== undefined && (!Array.isArray(item.acceptableDelivery) || item.acceptableDelivery.some(delivery => !LANGUAGE_DELIVERY.includes(delivery)))) errors.push(err("preferences." + key + "[" + index + "].acceptableDelivery", "invalid_delivery", "Unsupported language delivery type."));
+      if (isObject(item) && languageItem && item.acceptableDelivery !== undefined && (!Array.isArray(item.acceptableDelivery) || item.acceptableDelivery.some(delivery => !LANGUAGE_DELIVERY.includes(delivery)))) errors.push(err("preferences." + key + "[" + index + "].acceptableDelivery", "invalid_delivery", "Unsupported language delivery type."));
     });
   }
   return { valid: errors.length === 0, errors };
