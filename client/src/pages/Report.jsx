@@ -111,7 +111,8 @@ export default function Report({ session }) {
           <label className="board-filter"><span>Sort by</span><select value={sortBy} onChange={e => setSortBy(e.target.value)}>{['Recommended order','School name','Locality'].map(x => <option key={x}>{x}</option>)}</select></label>
           <span className="result-count">{visible.length} of {m.eligible.length} profiles</span>
         </div>
-        {visible.map((it, i) => <SchoolCard key={it.s.id} it={it} index={i + 1} ans={ans} cov={cov} selected={compareIds.includes(it.s.id)} onCompare={() => toggleCompare(it.s.id)} />)}
+        <div className="directory-selection-note"><span>{compareIds.length} of 3 campuses selected</span><span>Select campuses to build a side-by-side comparison below.</span></div>
+        {visible.map((it, i) => <SchoolCard key={it.s.id} it={it} index={i + 1} ans={ans} cov={cov} selected={compareIds.includes(it.s.id)} compareDisabled={compareIds.length >= 3 && !compareIds.includes(it.s.id)} onCompare={() => toggleCompare(it.s.id)} />)}
         {!visible.length && <div className="card empty-state"><h3>No school profiles match those filters.</h3><p>Try another locality or choose “All pathways”.</p><button className="btn ghost sm" onClick={() => { setQuery(''); setBoard('All pathways'); setLocality('All localities'); setSortBy('Recommended order') }}>Clear filters</button></div>}
         {m.excluded.length > 0 && <details className="excluded-list"><summary>Profiles not included in this shortlist ({m.excluded.length})</summary>{m.excluded.map(({s,why})=><p key={s.id}><b>{s.name}</b> — {why.join(' ')}</p>)}</details>}
       </section>
@@ -154,7 +155,7 @@ export default function Report({ session }) {
   )
 }
 
-function SchoolCard({ it, index, ans, cov, selected, onCompare }) {
+function SchoolCard({ it, index, ans, cov, selected, compareDisabled, onCompare }) {
   const { s } = it
   const fee = allIn(s)
   const status = s.safetyVerified === true ? 'Safety evidence reviewed' : 'Safety evidence not reviewed'
@@ -172,7 +173,7 @@ function SchoolCard({ it, index, ans, cov, selected, onCompare }) {
           <div className="school-language-note"><b>Language:</b> {s.instruction || 'Confirm teaching and communication languages directly with the campus.'}</div>
         </div>
         <aside className="school-actions">
-          <label className={'compare-toggle ' + (selected ? 'is-selected' : '')}><input type="checkbox" checked={selected} onChange={onCompare} disabled={!selected && false}/><span>{selected ? 'Added to compare' : 'Add to compare'}</span></label>
+          <label className={'compare-toggle ' + (selected ? 'is-selected' : '')}><input type="checkbox" checked={selected} onChange={onCompare} disabled={compareDisabled}/><span>{selected ? 'Added to compare' : 'Add to compare'}</span></label>
           <a className="btn sm" href={s.website} target="_blank" rel="noreferrer">Official website ↗</a>
           <a className="btn ghost sm" href={s.mapUrl} target="_blank" rel="noreferrer">Google Maps ↗</a>
         </aside>
