@@ -115,14 +115,14 @@ test("missing fee year prevents a misleading budget pass", () => {
 });
 
 test("mismatched fee year is not compared as like-for-like", () => {
-  const f = family({ constraints: { annualBudgetINR: { amount: 120000, feeYear: "2026-27" } } });
+  const f = family({ constraints: { annualBudgetINR: { amount: 120000, includesTransport: false, feeYear: "2026-27" } } });
   const result = recommend(f, [school()]);
   assert.equal(result.needsVerification.length, 1);
   assert.ok(result.needsVerification[0].reasonCodes.includes("FEE_YEAR_MISMATCH"));
 });
 
 test("one-time fees are disclosed separately from annual total", () => {
-  const f = family({ constraints: { annualBudgetINR: { amount: 120000 } } });
+  const f = family({ constraints: { annualBudgetINR: { amount: 120000, includesTransport: false } } });
   const result = recommend(f, [school()]);
   const budget = result.recommended[0].filters.find(item => item.code === "BUDGET_WITHIN_LIMIT");
   assert.equal(budget.knownAnnualTotalINR, 110000);
