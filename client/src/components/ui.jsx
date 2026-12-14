@@ -1,25 +1,27 @@
 import { Link } from 'react-router-dom'
-export const Logo = ({ size = 30 }) => (
-  <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-    <circle cx="16" cy="16" r="15" fill="#0f4c45" />
-    <circle cx="16" cy="16" r="11.5" fill="none" stroke="#ffffff33" strokeWidth="1" />
-    <path d="M16 5l4 11-4 11-4-11z" fill="#f2b134" />
-    <path d="M16 27l-4-11h8z" fill="#fff" opacity=".85" />
-    <circle cx="16" cy="16" r="1.6" fill="#0f4c45" />
+export const Logo = ({ size = 34 }) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+    <rect x="1" y="1" width="38" height="38" rx="13" fill="#123f38" />
+    <circle cx="20" cy="20" r="12" fill="none" stroke="#ffffff55" strokeWidth="1" />
+    <path d="M20 6l5 14-5 14-5-14z" fill="#eab85b" />
+    <path d="M20 34l-5-14h10z" fill="#fff" opacity=".9" />
+    <circle cx="20" cy="20" r="2" fill="#123f38" />
   </svg>
 )
 export function Topbar({ session, onLogout }) {
   return (
-    <header className="top"><div className="wrap">
-      <Link to="/" className="brand"><Logo /> School Compass</Link>
-      <span className="pill">Demo</span>
+    <header className="top top-v2"><div className="wrap">
+      <Link to="/" className="brand"><Logo /><span><b>School Navigator</b><small>by Dream Catalyzer</small></span></Link>
+      <span className="top-location">PUNE + PCMC</span>
       <span className="spacer" />
-      {session && <span className="small muted" style={{ marginRight: 8 }}>{session.role === 'admin' ? 'Admin' : session.label}</span>}
+      {session && <Link className="top-workspace" to={session.role === 'admin' ? '/admin' : '/app'}>{session.role === 'admin' ? 'Data workspace' : 'My workspace'} <span>↗</span></Link>}
+      {session && <span className="small muted top-user">{session.role === 'admin' ? 'School data team' : session.label}</span>}
       {session && <button className="btn ghost sm" onClick={onLogout}>Sign out</button>}
+      {!session && <Link to="/login" className="top-cta">Get started <span>→</span></Link>}
     </div></header>
   )
 }
-const COLORS = ['#0f4c45', '#f2b134', '#3f8f7f', '#c9742e', '#7aa99e', '#8a6d3b', '#b9cfc8']
+const COLORS = ['#123f38', '#eab85b', '#4d897b', '#c9742e', '#8bb4a6', '#8a6d3b', '#b9cfc8']
 export const PALETTE = COLORS
 export function Donut({ data, size = 190 }) {
   const total = data.reduce((a, d) => a + d.value, 0) || 1

@@ -112,7 +112,7 @@ function CoverageCard({ answered, eligible, pct, stats, excludedIds, curMod, onS
         <span className="coverage-icon" aria-hidden="true">
           <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" /><path d="m20 12-3 7-7 3 3-7 7-3Z" /></svg>
         </span>
-        <div className="coverage-title"><h2>Live Compass Coverage</h2><p>Completeness only · No scores</p></div>
+        <div className="coverage-title"><h2>Your search progress</h2><p>Completion only · No scores</p></div>
         <span className="coverage-count">{answered}/{eligible}</span>
       </header>
       <div className="coverage-summary">
@@ -142,7 +142,7 @@ function CoverageCard({ answered, eligible, pct, stats, excludedIds, curMod, onS
           )
         })}
       </nav>
-      <p className="coverage-note">No child or school scores are computed here. Coverage informs your confidence tier after you run Stage 1 filters.</p>
+      <p className="coverage-note">This is a completion indicator only. It does not score your child or rank schools.</p>
     </section>
   )
 }
