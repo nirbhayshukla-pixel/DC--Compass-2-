@@ -2,13 +2,19 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { SAMPLE_SCHOOLS } from '../src/data/schools.js'
 
-test('PCMC starter directory contains four real, source-linked campuses', () => {
-  assert.equal(SAMPLE_SCHOOLS.length, 4)
+test('Pune and PCMC starter directory contains eight source-linked campuses', () => {
+  assert.equal(SAMPLE_SCHOOLS.length, 8)
   const names = SAMPLE_SCHOOLS.map(s => s.name)
-  assert.ok(names.includes('Elpro International School'))
-  assert.ok(names.includes('Pratibha International School'))
-  assert.ok(names.includes('Podar International School'))
-  assert.ok(names.includes('ASM Empros International School'))
+  for (const name of [
+    'Elpro International School',
+    'Pratibha International School',
+    'Podar International School',
+    'ASM Empros International School',
+    'Dheeraj International School',
+    'S. B. Patil Public School',
+    'Walnut School',
+    'Shri Swami Samarth CBSE School',
+  ]) assert.ok(names.includes(name), name + ' is present')
   for (const school of SAMPLE_SCHOOLS) {
     assert.equal(school.demo, false)
     assert.ok(school.sources.length > 0, school.name + ' must have source links')
