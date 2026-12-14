@@ -51,7 +51,10 @@ export function ageOnCutoff(dob, session, s) {
 }
 
 // ---------- Stage 1: hard filters. Stage 2: demo fit. ----------
-export function allIn(s) {\n  if (s.tuition == null || s.otherFees == null || !Number.isFinite(Number(s.tuition)) || !Number.isFinite(Number(s.otherFees))) return null\n  return Number(s.tuition) + Number(s.otherFees)\n}
+export function allIn(s) {
+  if (s.tuition == null || s.otherFees == null || !Number.isFinite(Number(s.tuition)) || !Number.isFinite(Number(s.otherFees))) return null
+  return Number(s.tuition) + Number(s.otherFees)
+}
 
 export function runMatch(ans, schools) {
   const max = budgetMax(ans)
