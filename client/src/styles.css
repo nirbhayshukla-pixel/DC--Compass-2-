@@ -782,3 +782,48 @@ table.t{display:block;max-width:100%;overflow-x:auto;white-space:nowrap}
   html{scroll-behavior:auto}
   [data-reveal],.qcard-step,.top-nav.is-open{opacity:1;transform:none;animation:none;transition:none}
 }
+
+/* Discovery controls and comparison matrix */
+.school-tools{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(145px,1fr)) auto;gap:12px;align-items:end;margin:22px 0 12px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(22,35,31,.045)}
+.school-tools label{display:grid;gap:6px;min-width:0}
+.school-tools label>span{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.school-tools input,.school-tools select{min-width:0;min-height:44px;padding:10px 12px;font-size:.82rem}
+.school-search{position:relative}
+.school-search>span{position:absolute;left:12px;bottom:9px;color:var(--green2);font-size:1.2rem;pointer-events:none}
+.school-search input{padding-left:36px}
+.result-count{align-self:center;padding:9px 11px;border-radius:999px;background:var(--soft);color:var(--green);font-size:.72rem;font-weight:800;white-space:nowrap}
+.directory-selection-note{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 2px 16px;color:var(--muted);font-size:.76rem}
+.directory-selection-note span:first-child{color:var(--green);font-weight:800}
+.school-language-note{margin-top:14px;padding:11px 13px;border-radius:11px;background:#f5f7f2;color:#53675a;font-size:.78rem;line-height:1.55}
+.compare-table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+.campus-compare-table{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.campus-compare-table th,.campus-compare-table td{padding:14px 16px;border-bottom:1px solid #ecefe9;text-align:left;vertical-align:top;font-size:.8rem;line-height:1.6;overflow-wrap:anywhere}
+.campus-compare-table thead th{position:sticky;top:0;background:#edf3ed;color:var(--green);font-size:.86rem}
+.campus-compare-table thead th:first-child{width:170px}
+.campus-compare-table thead small{display:block;margin-top:4px;color:var(--muted);font-size:.7rem;font-weight:600}
+.campus-compare-table tbody th{background:#faf9f5;color:#596a60;font-size:.74rem;font-weight:800}
+.campus-compare-table tbody td{color:#34473c}
+.campus-compare-table tr:last-child th,.campus-compare-table tr:last-child td{border-bottom:0}
+.compare-section{scroll-margin-top:90px}
+.compare-section .report-section-heading{margin-bottom:18px}
+.compare-section .report-section-heading>button{flex:none}
+.school-actions .compare-toggle input:disabled+span{opacity:.48}
+.school-actions .compare-toggle input:disabled{cursor:not-allowed}
+.school-fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.school-fact-grid>div{min-width:0}
+.school-fact-grid b{overflow-wrap:anywhere}
+@media(max-width:980px){
+ .school-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .school-search{grid-column:1/-1}
+ .result-count{justify-self:start}
+}
+@media(max-width:600px){
+ .school-tools{grid-template-columns:1fr;padding:13px}
+ .school-search{grid-column:auto}
+ .result-count{justify-self:start}
+ .directory-selection-note{align-items:flex-start;flex-direction:column;gap:4px}
+ .school-fact-grid{grid-template-columns:1fr 1fr}
+ .campus-compare-table th,.campus-compare-table td{padding:12px}
+}
+@media(max-width:380px){.school-fact-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.school-tools,.campus-compare-table{scroll-behavior:auto}}
