@@ -1,33 +1,77 @@
-# DC School Compass: demo build
+# Dream Catalyzer · School Navigator
 
-Static React app. No server, no database. Everything is stored in the visitor's browser (localStorage), so it deploys free on Netlify.
+A parent-led school discovery and comparison experience, beginning with a Pune + PCMC pilot.
 
-## Logins (demo)
-| Who | Email | Password |
+School Navigator helps families organise the questions behind a school decision: curriculum, learning approach, language, admission timing, location, fees, support and the practical details that are easy to miss. The experience is designed to explain trade-offs and prepare families for school conversations—not to declare one school universally best.
+
+## Current delivery status
+
+This repository currently contains a **demonstration build**. It is suitable for product walkthroughs and feedback, not for collecting real family or child information or making live admission decisions.
+
+| Area | Current state |
+|---|---|
+| Public landing and product identity | Presentation-ready UI in progress |
+| Parent journey | Consent, questionnaire, autosave, review and sample report |
+| School report | Illustrative matching using fictional sample records |
+| School data workspace | Local-browser demo CRUD |
+| Recommendation engine | Evidence-aware deterministic engine under review; not yet connected to the parent report |
+| Data and authentication | Browser localStorage only; not production security |
+| Live school directory | Not yet populated with verified Pune + PCMC records |
+| AI-assisted explanation | Deferred; no paid AI API required for the current demo |
+
+## Demo access
+
+| Workspace | Email | Password |
 |---|---|---|
-| Parent (one shared family account) | parent@compass.demo | parent123 |
-| Admin | admin@compass.demo | admin123 |
+| Parent | `parent@compass.demo` | `parent123` |
+| School data team | `admin@compass.demo` | `admin123` |
 
-Parents can also create their own account on the login page. Passwords sit in localStorage: **demo only, not real security.**
+The sign-in screen can prefill the relevant demo account. These are public demonstration credentials, not secure user accounts.
 
-## Run
-    npm install
-    npm run dev        # http://localhost:5173
-    npm run build      # output: client/dist
+## Run locally
 
-## Deploy on Netlify
-- Drag-and-drop: open app.netlify.com/drop and drop the `client/dist` folder, or
-- Git: push this folder, Netlify reads `netlify.toml` (build `npm run build`, publish `client/dist`).
+```bash
+npm install
+npm run dev
+```
 
-## Where things are
-    client/src/data/questions.json   the 48 questions (from Asset 1 v2.0)
-    client/src/data/schools.js       7 FICTIONAL sample schools and their ratings
-    client/src/data/meta.js          modules, domains, curricula, rating labels
-    client/src/logic.js              hard filters, demo fit score, confidence, visit checklist
-    client/src/pages/*               Landing, Auth, ParentHome, Questionnaire, Report, Admin*
-    client/src/styles.css            all styling
+Open the local Vite URL (normally `http://localhost:5173`).
 
-## What is real vs demo
-- Real: the 48 questions and formats, explicit "skipped / not observed" handling, hard filters (safety gate, admission year, age rule, budget + stretch rule, format, parent-communication language, must-haves), C25 weights.
-- Demo only: school data and ratings (fictional); the "demo fit" number (a weighted average of admin ratings using the family's C25 split, not a validated score); no commute filter (needs route times); logins and storage.
-- Not built: database, real auth, second-parent mode (by decision: one shared account), evidence matrix for curricula, counsellor workflow.
+Run checks:
+
+```bash
+npm run test:contracts
+npm run test:engine
+npm run build
+```
+
+The production build is written to `client/dist`. Netlify configuration is in `netlify.toml`.
+
+## Project structure
+
+- `client/src/pages/Landing.jsx` — public landing page
+- `client/src/pages/Auth.jsx` — parent and school-data-team demo entry
+- `client/src/pages/ParentHome.jsx` — parent workspace and consent
+- `client/src/pages/Questionnaire.jsx` — guided family questionnaire
+- `client/src/pages/Report.jsx` — sample decision-support report
+- `client/src/pages/AdminSchools.jsx` and `AdminSchoolEdit.jsx` — demo school data workspace
+- `client/src/data/questions.json` — questionnaire
+- `client/src/data/schools.js` — fictional sample schools and illustrative ratings
+- `client/src/logic.js` — current demo matching and report helpers
+- `client/src/data/schema.js` and `migrations.js` — versioned data contracts and safe migration helpers
+- `client/src/engine/recommend.js` — standalone evidence-aware recommendation engine (under review; not wired to the UI yet)
+- `client/test/` — contract and engine regression tests
+- `docs/` — product decisions, architecture, data contracts, roadmap and collaboration guidance
+
+## Important production gaps
+
+Before using this with real families or schools, the project still needs:
+
+1. A secure backend, database, server-side authentication, role-based access and account recovery.
+2. A privacy and security review, including a compliant process for parental consent and handling children’s personal data under applicable Indian law.
+3. A real school-data sourcing and verification workflow with source references, dates, responsible reviewers and expiry/re-check rules.
+4. A complete, tested adapter from the existing questionnaire and school records to schema v1 and the new recommendation engine.
+5. A validated recommendation methodology, complete hard-filter semantics, real commute calculations and transparent handling of unknown facts.
+6. End-to-end browser testing, accessibility checks, monitoring, backups and deployment controls.
+
+Do not enter real child information into the current demo. All sample schools and ratings are fictional and must remain visibly identified as such.
