@@ -130,7 +130,7 @@ test("one-time fees are disclosed separately from annual total", () => {
 });
 
 test("expired evidence is treated as stale when asOf is supplied", () => {
-  const s = school({ curricula: fact(["CBSE"], { validUntil: "2026-01-01" }) });
+  const s = school({ curricula: fact(["CBSE"], { verifiedOn: "2025-12-01", validUntil: "2026-01-01" }) });
   const result = recommend(family(), [s], { asOf: "2026-12-14" });
   assert.notEqual(result.recommended.length, 1);
   assert.equal(result.all[0].unknowns.some(row => row.key === "curriculum"), true);
