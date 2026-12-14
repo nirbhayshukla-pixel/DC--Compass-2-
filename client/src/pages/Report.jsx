@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { getFamily, getSchools } from '../store'
+import { getFamily, getSchools, getShortlist, saveShortlist, getVisitNotes, saveVisitNote } from '../store'
 import { qById, DOMAINS, RATING_LABELS, curName, CURRICULA } from '../data/meta'
 import { runMatch, coverage, confidence, visitChecklist, allIn } from '../logic'
 import { Donut, PALETTE } from '../components/ui'
@@ -26,6 +26,10 @@ export default function Report({ session }) {
   const [locality, setLocality] = useState('All localities')
   const [sortBy, setSortBy] = useState('Recommended order')
   const [compareIds, setCompareIds] = useState([])
+  const [savedIds, setSavedIds] = useState(() => getShortlist(session.email))
+  const [savedOnly, setSavedOnly] = useState(false)
+  const [visitNotes, setVisitNotes] = useState(() => getVisitNotes(session.email))
+  const [visitNoteOpen, setVisitNoteOpen] = useState(null)
   const boardOptions = ['All pathways', ...new Set(m.eligible.flatMap(x => x.s.boards || [curName(x.s.curriculum)]))]
   const localityOptions = ['All localities', ...new Set(m.eligible.map(({s}) => s.locality).filter(Boolean).sort((a,b) => a.localeCompare(b)))]
   const localityCounts = Object.entries(m.eligible.reduce((acc, item) => {
@@ -42,10 +46,13 @@ export default function Report({ session }) {
     const matchesText = !q || [s.name, s.locality, s.campus, s.address].join(' ').toLowerCase().includes(q)
     const matchesBoard = board === 'All pathways' || (s.boards || [curName(s.curriculum)]).includes(board)
     const matchesLocality = locality === 'All localities' || s.locality === locality
-    return matchesText && matchesBoard && matchesLocality
-  }).sort((a,b) => sortBy === 'School name' ? a.s.name.localeCompare(b.s.name) : sortBy === 'Locality' ? (a.s.locality || '').localeCompare(b.s.locality || '') || a.s.name.localeCompare(b.s.name) : 0), [m.eligible, query, board, locality, sortBy])
+    const matchesSaved = !savedOnly || savedIds.includes(s.id)
+    return matchesText && matchesBoard && matchesLocality && matchesSaved
+  }).sort((a,b) => sortBy === 'School name' ? a.s.name.localeCompare(b.s.name) : sortBy === 'Locality' ? (a.s.locality || '').localeCompare(b.s.locality || '') || a.s.name.localeCompare(b.s.name) : 0), [m.eligible, query, board, locality, sortBy, savedOnly, savedIds])
   const selected = schools.filter(s => compareIds.includes(s.id))
   const toggleCompare = id => setCompareIds(current => current.includes(id) ? current.filter(x => x !== id) : current.length < 3 ? [...current, id] : current)
+  const toggleSaved = id => setSavedIds(current => { const next = current.includes(id) ? current.filter(x => x !== id) : [...current, id]; saveShortlist(session.email, next); return next })
+  const updateVisitNote = (id, value) => setVisitNotes(saveVisitNote(session.email, id, value))
   if (!fam.done) return <Navigate to="/app" replace />
 
   return (
@@ -109,10 +116,10 @@ export default function Report({ session }) {
           <label className="board-filter"><span>Curriculum</span><select value={board} onChange={e => setBoard(e.target.value)}>{boardOptions.map(b => <option key={b}>{b}</option>)}</select></label>
           <label className="board-filter"><span>Locality</span><select value={locality} onChange={e => setLocality(e.target.value)}>{localityOptions.map(x => <option key={x}>{x}</option>)}</select></label>
           <label className="board-filter"><span>Sort by</span><select value={sortBy} onChange={e => setSortBy(e.target.value)}>{['Recommended order','School name','Locality'].map(x => <option key={x}>{x}</option>)}</select></label>
-          <span className="result-count">{visible.length} of {m.eligible.length} profiles</span>
+          <label className="saved-filter"><input type="checkbox" checked={savedOnly} onChange={e => setSavedOnly(e.target.checked)} /> Saved shortlist ({savedIds.length})</label><span className="result-count">{visible.length} of {m.eligible.length} profiles</span>
         </div>
         <div className="directory-selection-note"><span>{compareIds.length} of 3 campuses selected</span><span>Select campuses to build a side-by-side comparison below.</span></div>
-        {visible.map((it, i) => <SchoolCard key={it.s.id} it={it} index={i + 1} ans={ans} cov={cov} selected={compareIds.includes(it.s.id)} compareDisabled={compareIds.length >= 3 && !compareIds.includes(it.s.id)} onCompare={() => toggleCompare(it.s.id)} />)}
+        {visible.map((it, i) => <SchoolCard key={it.s.id} it={it} index={i + 1} ans={ans} cov={cov} selected={compareIds.includes(it.s.id)} compareDisabled={compareIds.length >= 3 && !compareIds.includes(it.s.id)} onCompare={() => toggleCompare(it.s.id)} saved={savedIds.includes(it.s.id)} onSave={() => toggleSaved(it.s.id)} />)}
         {!visible.length && <div className="card empty-state"><h3>No school profiles match those filters.</h3><p>Try another locality or choose “All pathways”.</p><button className="btn ghost sm" onClick={() => { setQuery(''); setBoard('All pathways'); setLocality('All localities'); setSortBy('Recommended order') }}>Clear filters</button></div>}
         {m.excluded.length > 0 && <details className="excluded-list"><summary>Profiles not included in this shortlist ({m.excluded.length})</summary>{m.excluded.map(({s,why})=><p key={s.id}><b>{s.name}</b> — {why.join(' ')}</p>)}</details>}
       </section>
@@ -144,7 +151,10 @@ export default function Report({ session }) {
 
       <section className="sec report-sec">
         <div className="report-section-heading"><div><span className="eyebrow">05 / VISIT PREPARATION</span><h2>Make every school visit count.</h2></div></div>
-        <div className="visit-grid">{m.eligible.slice(0,3).map(it => <article className="visit-card" key={it.s.id} data-reveal><small>{it.s.locality}</small><h3>{it.s.name}</h3><ul>{visitChecklist(ans, it).slice(0,5).map((q,i)=><li key={i}>{q}</li>)}</ul><a href={it.s.mapUrl} target="_blank" rel="noreferrer">Open in Google Maps ↗</a></article>)}</div>
+        <div className="visit-grid">{(savedIds.length ? schools.filter(s => savedIds.includes(s.id)) : m.eligible.slice(0,3).map(it => it.s)).map(s => {
+          const match = m.eligible.find(it => it.s.id === s.id)
+          return <article className="visit-card visit-planner-card" key={s.id} data-reveal><small>{s.locality} · {savedIds.includes(s.id) ? 'SAVED CAMPUS' : 'SUGGESTED CAMPUS'}</small><h3>{s.name}</h3><ul>{match ? visitChecklist(ans, match).slice(0,5).map((q,i)=><li key={i}>{q}</li>) : <li>Review grade availability, fees, transport and safeguarding documents.</li>}</ul><a href={s.mapUrl} target="_blank" rel="noreferrer">Open in Google Maps ↗</a><button className="link small visit-note-toggle" onClick={() => setVisitNoteOpen(visitNoteOpen === s.id ? null : s.id)}>{visitNoteOpen === s.id ? 'Hide visit notes −' : 'Add visit notes +'}</button>{visitNoteOpen === s.id && <label className="visit-note-field"><span>Your questions and observations</span><textarea rows="4" value={visitNotes[s.id] || ''} onChange={e => updateVisitNote(s.id, e.target.value)} placeholder="What would you like to ask? What did you notice?" /><small>Saved in this browser as you type.</small></label>}</article>
+        })}</div>
       </section>
 
       <section className="sec report-sec">
@@ -155,7 +165,7 @@ export default function Report({ session }) {
   )
 }
 
-function SchoolCard({ it, index, ans, cov, selected, compareDisabled, onCompare }) {
+function SchoolCard({ it, index, ans, cov, selected, compareDisabled, onCompare, saved, onSave }) {
   const { s } = it
   const fee = allIn(s)
   const status = s.safetyVerified === true ? 'Safety evidence reviewed' : 'Safety evidence not reviewed'
@@ -173,6 +183,7 @@ function SchoolCard({ it, index, ans, cov, selected, compareDisabled, onCompare 
           <div className="school-language-note"><b>Language:</b> {s.instruction || 'Confirm teaching and communication languages directly with the campus.'}</div>
         </div>
         <aside className="school-actions">
+<button type="button" className={"btn sm shortlist-button" + (saved ? " is-saved" : "")} onClick={onSave} aria-pressed={saved}>{saved ? "♥ Saved to shortlist" : "♡ Save school"}</button>
           <label className={'compare-toggle ' + (selected ? 'is-selected' : '')}><input type="checkbox" checked={selected} onChange={onCompare} disabled={compareDisabled}/><span>{selected ? 'Added to compare' : 'Add to compare'}</span></label>
           <a className="btn sm" href={s.website} target="_blank" rel="noreferrer">Official website ↗</a>
           <a className="btn ghost sm" href={s.mapUrl} target="_blank" rel="noreferrer">Google Maps ↗</a>
