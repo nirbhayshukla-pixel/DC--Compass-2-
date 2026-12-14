@@ -125,7 +125,7 @@ function SchoolCard({ it, index, ans, cov, selected, onCompare }) {
         <div className="school-pathway"><small>Published pathway</small><b>{(s.boards || [curName(s.curriculum)]).join(' · ')}</b><small>{s.affiliation}</small></div>
       </div>
       <div className="real-school-content">
-        <div className="school-overview"><p>{s.pedagogy}</p><div className="school-fact-grid"><div><small>Grades</small><b>{s.grades}</b></div><div><small>Annual fees</small><b>{fee == null ? 'Not verified for this session' : inr(fee)}</b></div><div><small>Transport</small><b>{s.transportAvail == null ? 'Ask about your route' : s.transportAvail ? 'Available' : 'Not available'}</b></div><div><small>Age eligibility</small><b>Confirm for your grade</b></div></div>
+        <div className="school-overview"><p>{s.pedagogy}</p><div className="school-fact-grid"><div><small>Grades</small><b>{s.grades}</b></div><div><small>Annual fees</small><b>{fee == null ? 'Not verified for this session' : inr(fee)}</b></div><div><small>Transport</small><b>{s.transportAvail == null ? 'Ask about your route' : s.transportAvail ? 'Available' : 'Not available'}</b></div><div><small>Age eligibility</small><b>Confirm for your grade</b></div><div><small>Parent communication</small><b>Confirm available languages</b></div></div>
           {s.feeNotes && <p className="fee-note"><b>Fee note:</b> {s.feeNotes}</p>}
           <div className="school-highlights">{(s.highlights || []).map(x => <span key={x}>✓ {x}</span>)}</div>
         </div>
