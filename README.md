@@ -12,11 +12,11 @@ This repository currently contains a **demonstration build**. It is suitable for
 |---|---|
 | Public landing and product identity | Presentation-ready UI in progress |
 | Parent journey | Consent, questionnaire, autosave, review and sample report |
-| School report | Illustrative matching using fictional sample records |
+| School report | Source-linked PCMC school profiles; no quality ranking or invented ratings |
 | School data workspace | Local-browser demo CRUD |
 | Recommendation engine | Evidence-aware deterministic engine under review; not yet connected to the parent report |
 | Data and authentication | Browser localStorage only; not production security |
-| Live school directory | Not yet populated with verified Pune + PCMC records |
+| Live school directory | Starter profiles for four PCMC campuses; verify fees, safety documents, seats and transport with each school |
 | AI-assisted explanation | Deferred; no paid AI API required for the current demo |
 
 ## Demo access
@@ -75,4 +75,4 @@ Before using this with real families or schools, the project still needs:
 5. A validated recommendation methodology, complete hard-filter semantics, real commute calculations and transparent handling of unknown facts.
 6. End-to-end browser testing, accessibility checks, monitoring, backups and deployment controls.
 
-Do not enter real child information into the current demo. All sample schools and ratings are fictional and must remain visibly identified as such.
+Do not enter real child information into the current demo. School profiles contain public information linked to official school / board sources. Confirm current fees, admission availability, age rules, transport and safety evidence directly with each campus. No school quality ratings are supplied.

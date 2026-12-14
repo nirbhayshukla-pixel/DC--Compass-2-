@@ -14,5 +14,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:contracts
+      - run: npm run test:pcmc
       - run: npm run test:engine --if-present
       - run: npm run build

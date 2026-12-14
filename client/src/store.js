@@ -25,6 +25,15 @@ export const loginAdmin = (email, pass) => (email === ADMIN.email && pass === AD
 export const getFamily = email => get('dc_family_' + email, { consent: false, answers: {}, step: 0, done: false })
 export const saveFamily = (email, f) => set('dc_family_' + email, f)
 
-export const getSchools = () => get('dc_schools', SAMPLE_SCHOOLS)
+export const getSchools = () => {
+  const saved = get('dc_schools', null)
+  if (!saved) return SAMPLE_SCHOOLS
+  const legacyDemoIds = ['s1','s2','s3','s4','s5','s6','s7']
+  if (Array.isArray(saved) && saved.length === 7 && saved.every(s => s.demo === true && legacyDemoIds.includes(s.id))) {
+    set('dc_schools', SAMPLE_SCHOOLS)
+    return SAMPLE_SCHOOLS
+  }
+  return saved
+}
 export const saveSchools = s => set('dc_schools', s)
 export const resetSchools = () => localStorage.removeItem('dc_schools')

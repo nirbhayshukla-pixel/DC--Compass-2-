@@ -8,7 +8,8 @@
     "build": "vite build client",
     "preview": "vite preview client",
     "test:contracts": "node --test client/test/contracts.test.js",
-    "test:engine": "node --test client/test/recommend.test.js"
+    "test:engine": "node --test client/test/recommend.test.js",
+    "test:pcmc": "node --test client/test/pcmc-profiles.test.js"
   },
   "dependencies": {
     "react": "^18.3.1",
