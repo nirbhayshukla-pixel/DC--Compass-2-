@@ -827,3 +827,22 @@ table.t{display:block;max-width:100%;overflow-x:auto;white-space:nowrap}
 }
 @media(max-width:380px){.school-fact-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.school-tools,.campus-compare-table{scroll-behavior:auto}}
+
+.saved-filter{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--green);white-space:nowrap}
+.saved-filter input{accent-color:var(--green2);width:16px;height:16px}
+.shortlist-button{border:1px solid var(--line)!important;background:#fff!important;color:var(--green)!important}
+.shortlist-button.is-saved{background:var(--soft)!important;border-color:var(--green2)!important}
+.school-actions .shortlist-button{width:100%;justify-content:center}
+.parent-shortlist-card{padding:22px;margin:26px 0}
+.parent-shortlist-list{display:grid;gap:0;margin:12px 0 18px}
+.parent-shortlist-list article{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.parent-shortlist-list article>div{display:grid;gap:4px;min-width:0}
+.parent-shortlist-list small{color:var(--muted)}
+.parent-shortlist-list a{font-size:.82rem;white-space:nowrap}
+.shortlist-empty{padding:14px 0 2px;color:var(--muted)}
+.visit-planner-card{display:flex;flex-direction:column;align-items:flex-start}
+.visit-note-toggle{margin-top:12px}
+.visit-note-field{display:grid;gap:7px;width:100%;margin-top:12px;font-size:.82rem;font-weight:600}
+.visit-note-field textarea{resize:vertical;min-height:96px;font:inherit;font-weight:400}
+.visit-note-field small{font-weight:400;color:var(--muted)}
+@media(max-width:620px){.parent-shortlist-list article{align-items:flex-start;flex-direction:column}.saved-filter{white-space:normal}.visit-grid{grid-template-columns:1fr}}
