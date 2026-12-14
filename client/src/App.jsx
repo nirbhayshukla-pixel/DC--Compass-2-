@@ -32,7 +32,7 @@ export default function App() {
         <Route path="/admin/schools/:id" element={<Guard role="admin"><AdminSchoolEdit /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <footer className="site-footer"><div className="wrap"><span>Dream Catalyzer · School Navigator</span><span>Pune + PCMC pilot · Sample school records are fictional</span></div></footer>
+      <footer className="site-footer"><div className="wrap"><span>Dream Catalyzer · School Navigator</span><span>Pune + PCMC pilot · Source-linked campus profiles · Confirm details with each school</span></div></footer>
     </div>
   )
 }
