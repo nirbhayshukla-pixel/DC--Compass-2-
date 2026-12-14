@@ -42,7 +42,7 @@ export default function AdminSchools() {
           </tbody>
         </table>
       </div>
-      <div className="admin-footer-actions"><p className="small muted">Changes are saved only in this browser and do not update a shared directory.</p><button className="link small" onClick={reset}>Restore original sample schools</button></div>
+      <div className="admin-footer-actions"><p className="small muted">Changes are saved only in this browser and do not update a shared directory.</p><button className="link small" onClick={reset}>Restore original PCMC school profiles</button></div>
       <div className="admin-demo-note"><b>Demonstration data</b><span>Sample records and ratings are fictional. Do not treat them as verified information about real schools.</span></div>
     </div>
   )
