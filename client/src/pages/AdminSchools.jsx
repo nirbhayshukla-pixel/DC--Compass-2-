@@ -29,7 +29,6 @@ export default function AdminSchools() {
           <tbody>
             {list.map(s => {
               const n = DOMAINS.filter(d => s.ratings[d.key] != null).length
-              const status = s.demo ? 'Sample record' : !s.safetyVerified || !s.recognised ? 'Needs verification' : 'Review record'
               return <tr key={s.id}>
                 <td><b>{s.name}</b><div className="muted small">{s.campus === s.locality || !s.locality ? s.campus : `${s.campus} · ${s.locality}`}</div></td>
                 <td>{curName(s.curriculum)}</td>
