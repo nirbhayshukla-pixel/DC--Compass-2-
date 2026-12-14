@@ -27,10 +27,10 @@ Help families make a well-informed, explainable shortlist of schools by connecti
 - Relocation/continuity prompts, not promises of admission or equivalency.
 - Admin data maintenance and verification queue.
 - Printable/shareable family report with visit questions.
-- Fictional Pune + PCMC demonstration dataset only, clearly labelled.
+- Fictional Pune + PCMC pilot geography; fictional demonstration dataset only, clearly labelled.
 
 ## Provisional decisions (must be confirmed)
-- Pilot geography: Pune + Pimpri-Chinchwad (PCMC). This is a working scope assumption, not a confirmed client requirement.
+- Pilot geography: Pune + Pimpri-Chinchwad (PCMC). Confirmed first launch and pilot region on 14 December 2026.
 - School level: Nursery / early years through Class 12, with grade-specific eligibility rather than a Class 1-only rule.
 - Demo dataset: fictional records only until sourced school records are approved.
 - Unknown baseline safety/recognition: do not place in the recommended shortlist; show separately as “not yet verified” with a clear explanation. Never imply that unverified means unsafe.
