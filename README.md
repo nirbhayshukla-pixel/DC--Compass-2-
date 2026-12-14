@@ -53,6 +53,7 @@ The production build is written to `client/dist`. Netlify configuration is in `n
 - `client/src/pages/Landing.jsx` — public landing page
 - `client/src/pages/BoardGuide.jsx` — board and curriculum orientation guide
 - `client/src/data/curricula.js` — parent-facing curriculum pathway summaries and official references
+- `docs/REGIONAL_EXPANSION_PLAN.md` — location, campus-offering and multi-region expansion model
 - `client/src/pages/Auth.jsx` — parent and school-data-team demo entry
 - `client/src/pages/ParentHome.jsx` — parent workspace and consent
 - `client/src/pages/Questionnaire.jsx` — guided family questionnaire
