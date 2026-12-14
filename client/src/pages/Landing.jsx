@@ -32,7 +32,7 @@ export default function Landing() {
           <div className="hero-art mascot-hero" aria-label="Dream Catalyzer mascot welcoming families">
             <div className="mascot-glow" />
             <div className="mascot-hero-card">
-              <Mascot className="dc-mascot-hero" />
+              <Mascot className="dc-mascot-hero" title="Dream Catalyzer cloud and ladder mascot" />
               <span className="mascot-caption"><b>One step at a time.</b><small>Find the learning path that fits.</small></span>
             </div>
             <div className="mascot-float-note mascot-note-one"><span>✦</span><div><b>Explore with curiosity</b><small>Boards, schools and choices</small></div></div>
