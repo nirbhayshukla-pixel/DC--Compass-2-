@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getSchools, saveSchools } from '../store'
 import { CURRICULA, DOMAINS, FORMATS, SESSIONS, LANGS, RATING_LABELS } from '../data/meta'
 
-const blank = () => ({ id: 's' + Date.now().toString(36), name: '', campus: '', locality: '', curriculum: 'CUR-CBSE', instruction: '', pedagogy: '', ratio: '', formats: ['Day school'], commLanguages: ['English'], sessions: ['2027–28'], minAge: 6, cutoffMonth: 7, cutoffDay: 31, ageVerified: false, safetyVerified: false, recognised: false, inclusion: false, transportAvail: false, partner: false, demo: false, tuition: 0, otherFees: 0, transport: 0, feeYear: '2026–27', lastVerified: new Date().toISOString().slice(0, 10), ratings: {}, sources: {}, notes: '' })
+const blank = () => ({ id: 's' + Date.now().toString(36), name: '', campus: '', locality: '', curriculum: 'CUR-CBSE', instruction: '', pedagogy: '', ratio: '', formats: ['Day school'], commLanguages: ['English'], sessions: ['2027–28'], minAge: 6, cutoffMonth: 7, cutoffDay: 31, ageVerified: false, safetyVerified: false, recognised: false, inclusion: false, transportAvail: false, partner: false, demo: true, tuition: 0, otherFees: 0, transport: 0, feeYear: '2026–27', lastVerified: new Date().toISOString().slice(0, 10), ratings: {}, sources: {}, notes: '' })
 
 export default function AdminSchoolEdit() {
   const { id } = useParams(), nav = useNavigate()
@@ -58,8 +58,9 @@ export default function AdminSchoolEdit() {
 
       <div className="card" style={{ marginBottom: 16 }}>
         <h3>Safety, support & listing</h3>
+        <p className="small muted">These are local demonstration flags only. This form does not validate recognition documents, safeguarding evidence or school claims. New records remain marked as sample data.</p>
         {C('Statutory recognition verified', 'recognised')}{C('Safety / safeguarding verified', 'safetyVerified')}{C('Verified learning-support / accessibility', 'inclusion')}{C('School transport available', 'transportAvail')}{C('Partner school (shown with a badge, never boosted)', 'partner')}
-        <p className="small muted" style={{ margin: '6px 0 0' }}>Schools without verified safety and recognition are never shown to parents.</p>
+        <p className="small muted" style={{ margin: '6px 0 0' }}>In this demo, schools with either baseline flag turned off are excluded from the sample shortlist. A live service must require documented evidence and independent review before marking these checks complete.</p>
         <div className="formgrid" style={{ marginTop: 12 }}>{T('Last verified (date)', 'lastVerified', { type: 'date' })}</div>
       </div>
 
