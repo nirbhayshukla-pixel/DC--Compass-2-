@@ -27,6 +27,9 @@ export function validateSchoolFact(fact, { asOf, demo = false } = {}) {
   if (fact.value === undefined) errors.push(err("value", "missing_value", "Use null when a value is unknown."));
   if (fact.verifiedOn !== undefined && !isISODate(fact.verifiedOn)) errors.push(err("verifiedOn", "invalid_date", "verifiedOn must be YYYY-MM-DD."));
   if (fact.validUntil !== undefined && !isISODate(fact.validUntil)) errors.push(err("validUntil", "invalid_date", "validUntil must be YYYY-MM-DD."));
+  if (isISODate(fact.verifiedOn) && isISODate(fact.validUntil) && fact.validUntil < fact.verifiedOn) {
+    errors.push(err("validUntil", "invalid_date_order", "validUntil cannot be earlier than verifiedOn."));
+  }
   if (fact.status === "verified") {
     if (fact.value === null) errors.push(err("value", "verified_null", "A verified fact must have a value."));
     if (!isObject(fact.source) || !SOURCE_TYPES.includes(fact.source.type)) errors.push(err("source", "source_required", "A verified fact requires a recognised source."));
@@ -71,7 +74,9 @@ export function validateFamilyProfile(profile) {
     else values.forEach((value, index) => { if (!CONSTRAINT_KEYS.includes(value)) errors.push(err("constraints." + key + "[" + index + "]", "unsupported_constraint", "Unsupported constraint key: " + value)); });
   }
   const budget = profile.constraints?.annualBudgetINR;
-  if (budget?.amount !== undefined && (typeof budget.amount !== "number" || !Number.isFinite(budget.amount) || budget.amount < 0)) errors.push(err("constraints.annualBudgetINR.amount", "invalid_amount", "Budget must be a finite, non-negative number."));
+  if (budget !== undefined && (!isObject(budget) || typeof budget.amount !== "number" || !Number.isFinite(budget.amount) || budget.amount < 0)) {
+    errors.push(err("constraints.annualBudgetINR", "invalid_amount", "Annual budget must be an object with a finite, non-negative numeric amount."));
+  }
   for (const [key, items] of Object.entries(profile.preferences ?? {})) {
     if (!Array.isArray(items)) { errors.push(err("preferences." + key, "invalid_preferences", "Preferences must be arrays.")); continue; }
     items.forEach((item, index) => {
