@@ -63,3 +63,5 @@ test("stale is only evaluated with a valid asOf date", () => assert.equal(effect
 test("language preference accepts nice_to_have", () => assert.equal(validateFamilyProfile({schemaVersion:1,constraints:{},preferences:{additionalLanguages:[{language:"French",priority:"nice_to_have",acceptableDelivery:["club"]}]}}).valid,true));
 test("language preference rejects unsupported delivery", () => assert.equal(validateFamilyProfile({schemaVersion:1,constraints:{},preferences:{additionalLanguages:[{language:"French",priority:"must_have",acceptableDelivery:["telepathy"]}]}}).valid,false));
 test("invalid calendar date is rejected", () => assert.ok(validateSchoolFact({...verified(true),verifiedOn:"2026-02-31"}).errors.some(e=>e.code==="invalid_date")));
+test("null language preference is rejected without throwing", () => assert.equal(validateFamilyProfile({schemaVersion:1,constraints:{},preferences:{additionalLanguages:[null]}}).valid,false));
+test("missing language priority is rejected", () => assert.equal(validateFamilyProfile({schemaVersion:1,constraints:{},preferences:{additionalLanguages:[{language:"French"}]}}).valid,false));
