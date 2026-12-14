@@ -12,7 +12,11 @@ export function Topbar({ session, onLogout }) {
   return (
     <header className="top top-v2"><div className="wrap">
       <Link to="/" className="brand"><Logo /><span><b>School Navigator</b><small>by Dream Catalyzer</small></span></Link>
-      <span className="top-location">PUNE + PCMC</span>
+      <nav className="top-nav" aria-label="Main navigation">
+        <Link to="/boards">Boards & curricula</Link>
+        <Link to="/#school-directory">School discovery</Link>
+      </nav>
+      <span className="top-location">PILOT · PUNE + PCMC</span>
       <span className="spacer" />
       {session && <Link className="top-workspace" to={session.role === 'admin' ? '/admin' : '/app'}>{session.role === 'admin' ? 'Data workspace' : 'My workspace'} <span>↗</span></Link>}
       {session && <span className="small muted top-user">{session.role === 'admin' ? 'School data team' : session.label}</span>}
