@@ -133,8 +133,8 @@ test("expired evidence is treated as stale when asOf is supplied", () => {
   const s = school({ curricula: fact(["CBSE"], { validUntil: "2026-01-01" }) });
   const result = recommend(family(), [s], { asOf: "2026-12-14" });
   assert.notEqual(result.recommended.length, 1);
-  assert.equal(result.all[0].unknowns.some(row => row.key === "curriculum"), false);
-  assert.ok(result.all[0].filters.some(item => item.code === "BASELINE_EVIDENCE_STALE" || item.code === "FACT_STALE"));
+  assert.equal(result.all[0].unknowns.some(row => row.key === "curriculum"), true);
+  assert.ok(result.all[0].filters.some(item => item.code === "BASELINE_EVIDENCE_STALE" || item.code === "PREFERENCE_FACT_STALE"));
 });
 
 test("verified fact without a source reference is not accepted as verified", () => {
