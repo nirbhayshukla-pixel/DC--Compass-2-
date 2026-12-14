@@ -28,8 +28,8 @@ export default function AdminSchoolEdit() {
 
   return (
     <div className="wrap narrow" style={{ padding: '36px 20px', maxWidth: 820 }}>
-      <Link to="/admin" className="small">← All schools</Link>
-      <h1 style={{ fontSize: '2rem', margin: '10px 0 22px' }}>{s.name || 'New school'}</h1>
+      <Link to="/admin" className="small">← School directory</Link>
+      <div className="admin-edit-heading"><span className="eyebrow">CAMPUS RECORD</span><h1>{s.name || 'Add a school'}</h1><p>Update the details and sample evidence fields for this campus.</p></div>
 
       <div className="card" style={{ marginBottom: 16 }}>
         <h3>Basics</h3>
