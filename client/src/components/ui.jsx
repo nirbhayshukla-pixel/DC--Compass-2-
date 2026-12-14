@@ -14,6 +14,7 @@ export function Topbar({ session, onLogout }) {
       <Link to="/" className="brand"><Logo /><span><b>School Navigator</b><small>by Dream Catalyzer</small></span></Link>
       <span className="top-location">PUNE + PCMC</span>
       <span className="spacer" />
+      {session && <Link className="top-workspace" to={session.role === 'admin' ? '/admin' : '/app'}>{session.role === 'admin' ? 'Data workspace' : 'My workspace'} <span>↗</span></Link>}
       {session && <span className="small muted top-user">{session.role === 'admin' ? 'School data team' : session.label}</span>}
       {session && <button className="btn ghost sm" onClick={onLogout}>Sign out</button>}
       {!session && <Link to="/login" className="top-cta">Get started <span>→</span></Link>}
