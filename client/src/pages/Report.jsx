@@ -13,7 +13,6 @@ const confCls = { High: 'g', Moderate: '', Limited: 'r' }
 export default function Report({ session }) {
   useScrollReveal([])
   const fam = getFamily(session.email)
-  if (!fam.done) return <Navigate to="/app" replace />
   const ans = fam.answers
   const cov = coverage(ans)
   const schools = getSchools()
@@ -24,8 +23,11 @@ export default function Report({ session }) {
   const pathways = CURRICULA.map(c => ({ ...c, n: m.eligible.filter(x => x.s.curriculum === c.id).length })).filter(c => c.n)
   const [query, setQuery] = useState('')
   const [board, setBoard] = useState('All pathways')
+  const [locality, setLocality] = useState('All localities')
+  const [sortBy, setSortBy] = useState('Recommended order')
   const [compareIds, setCompareIds] = useState([])
   const boardOptions = ['All pathways', ...new Set(m.eligible.flatMap(x => x.s.boards || [curName(x.s.curriculum)]))]
+  const localityOptions = ['All localities', ...new Set(m.eligible.map(({s}) => s.locality).filter(Boolean).sort((a,b) => a.localeCompare(b)))]
   const localityCounts = Object.entries(m.eligible.reduce((acc, item) => {
     const key = item.s.locality || 'Not listed'
     acc[key] = (acc[key] || 0) + 1
@@ -39,10 +41,12 @@ export default function Report({ session }) {
     const q = query.trim().toLowerCase()
     const matchesText = !q || [s.name, s.locality, s.campus, s.address].join(' ').toLowerCase().includes(q)
     const matchesBoard = board === 'All pathways' || (s.boards || [curName(s.curriculum)]).includes(board)
-    return matchesText && matchesBoard
-  }), [m.eligible, query, board])
+    const matchesLocality = locality === 'All localities' || s.locality === locality
+    return matchesText && matchesBoard && matchesLocality
+  }).sort((a,b) => sortBy === 'School name' ? a.s.name.localeCompare(b.s.name) : sortBy === 'Locality' ? (a.s.locality || '').localeCompare(b.s.locality || '') || a.s.name.localeCompare(b.s.name) : 0), [m.eligible, query, board, locality, sortBy])
   const selected = schools.filter(s => compareIds.includes(s.id))
   const toggleCompare = id => setCompareIds(current => current.includes(id) ? current.filter(x => x !== id) : current.length < 3 ? [...current, id] : current)
+  if (!fam.done) return <Navigate to="/app" replace />
 
   return (
     <div className="wrap report-page">
@@ -103,17 +107,32 @@ export default function Report({ session }) {
         <div className="school-tools noprint">
           <label className="school-search"><span>⌕</span><input type="search" placeholder="Search school or locality" value={query} onChange={e => setQuery(e.target.value)} /></label>
           <label className="board-filter"><span>Curriculum</span><select value={board} onChange={e => setBoard(e.target.value)}>{boardOptions.map(b => <option key={b}>{b}</option>)}</select></label>
+          <label className="board-filter"><span>Locality</span><select value={locality} onChange={e => setLocality(e.target.value)}>{localityOptions.map(x => <option key={x}>{x}</option>)}</select></label>
+          <label className="board-filter"><span>Sort by</span><select value={sortBy} onChange={e => setSortBy(e.target.value)}>{['Recommended order','School name','Locality'].map(x => <option key={x}>{x}</option>)}</select></label>
           <span className="result-count">{visible.length} of {m.eligible.length} profiles</span>
         </div>
         {visible.map((it, i) => <SchoolCard key={it.s.id} it={it} index={i + 1} ans={ans} cov={cov} selected={compareIds.includes(it.s.id)} onCompare={() => toggleCompare(it.s.id)} />)}
-        {!visible.length && <div className="card empty-state"><h3>No school profiles match those filters.</h3><p>Try another locality or choose “All pathways”.</p><button className="btn ghost sm" onClick={() => { setQuery(''); setBoard('All pathways') }}>Clear filters</button></div>}
+        {!visible.length && <div className="card empty-state"><h3>No school profiles match those filters.</h3><p>Try another locality or choose “All pathways”.</p><button className="btn ghost sm" onClick={() => { setQuery(''); setBoard('All pathways'); setLocality('All localities'); setSortBy('Recommended order') }}>Clear filters</button></div>}
         {m.excluded.length > 0 && <details className="excluded-list"><summary>Profiles not included in this shortlist ({m.excluded.length})</summary>{m.excluded.map(({s,why})=><p key={s.id}><b>{s.name}</b> — {why.join(' ')}</p>)}</details>}
       </section>
 
       {selected.length > 0 && <section className="sec compare-section" id="compare" data-reveal>
         <div className="report-section-heading"><div><span className="eyebrow">03 / SIDE-BY-SIDE</span><h2>Your comparison board.</h2><p className="muted">A practical comparison of published facts — unknowns remain visible.</p></div><button className="btn ghost sm noprint" onClick={() => setCompareIds([])}>Clear selection</button></div>
-        <div className="compare-grid">
-          {selected.map(s => <article className="compare-card" key={s.id} data-reveal><small>{s.locality}</small><h3>{s.name}</h3><b>{(s.boards || [curName(s.curriculum)]).join(' · ')}</b><p>{s.grades}</p><div className="compare-fact"><span>Annual fees</span><strong>Confirm with school</strong></div><div className="compare-fact"><span>Safety evidence</span><strong>Not reviewed here</strong></div><div className="compare-fact"><span>Age / seats</span><strong>Confirm by grade</strong></div><a href={s.website} target="_blank" rel="noreferrer">Official campus page ↗</a></article>)}
+        <div className="compare-table-wrap">
+          <table className="campus-compare-table">
+            <thead><tr><th scope="col">Published detail</th>{selected.map(s => <th scope="col" key={s.id}>{s.name}<small>{s.locality}</small></th>)}</tr></thead>
+            <tbody>
+              <tr><th scope="row">Curriculum</th>{selected.map(s => <td key={s.id}>{(s.boards || [curName(s.curriculum)]).join(' · ')}</td>)}</tr>
+              <tr><th scope="row">Grade range</th>{selected.map(s => <td key={s.id}>{s.grades || 'Confirm with school'}</td>)}</tr>
+              <tr><th scope="row">Campus address</th>{selected.map(s => <td key={s.id}>{s.address || 'Not listed'}</td>)}</tr>
+              <tr><th scope="row">Learning approach</th>{selected.map(s => <td key={s.id}>{s.pedagogy || 'Ask the campus'}</td>)}</tr>
+              <tr><th scope="row">Published facilities / highlights</th>{selected.map(s => <td key={s.id}>{(s.highlights || []).join(' · ') || 'Not listed'}</td>)}</tr>
+              <tr><th scope="row">Fees for selected session</th>{selected.map(s => <td key={s.id}>{s.tuition == null || s.otherFees == null ? 'Not verified — request a current grade-wise schedule' : inr(Number(s.tuition) + Number(s.otherFees))}</td>)}</tr>
+              <tr><th scope="row">Transport route</th>{selected.map(s => <td key={s.id}>{s.transportAvail == null ? 'Confirm your exact route' : s.transportAvail ? 'School transport listed' : 'Not available'}</td>)}</tr>
+              <tr><th scope="row">Safety evidence</th>{selected.map(s => <td key={s.id}>{s.safetyVerified === true ? 'Reviewed' : 'Not reviewed in this directory'}</td>)}</tr>
+              <tr><th scope="row">Official source</th>{selected.map(s => <td key={s.id}><a href={s.website} target="_blank" rel="noreferrer">Open school website ↗</a></td>)}</tr>
+            </tbody>
+          </table>
         </div>
       </section>}
 
@@ -147,9 +166,10 @@ function SchoolCard({ it, index, ans, cov, selected, onCompare }) {
         <div className="school-pathway"><small>Published pathway</small><b>{(s.boards || [curName(s.curriculum)]).join(' · ')}</b><small>{s.affiliation}</small></div>
       </div>
       <div className="real-school-content">
-        <div className="school-overview"><p>{s.pedagogy}</p><div className="school-fact-grid"><div><small>Grades</small><b>{s.grades}</b></div><div><small>Annual fees</small><b>{fee == null ? 'Not verified for this session' : inr(fee)}</b></div><div><small>Transport</small><b>{s.transportAvail == null ? 'Ask about your route' : s.transportAvail ? 'Available' : 'Not available'}</b></div><div><small>Age eligibility</small><b>Confirm for your grade</b></div><div><small>Parent communication</small><b>Confirm available languages</b></div></div>
+        <div className="school-overview"><p>{s.pedagogy}</p><div className="school-fact-grid"><div><small>Grades</small><b>{s.grades}</b></div><div><small>Annual fees</small><b>{fee == null ? 'Not verified for this session' : inr(fee)}</b></div><div><small>Transport</small><b>{s.transportAvail == null ? 'Ask about your route' : s.transportAvail ? 'Available' : 'Not available'}</b></div><div><small>Age eligibility</small><b>{s.ageVerified ? 'Minimum age ' + s.minAge : 'Confirm for your grade'}</b></div><div><small>Parent communication</small><b>{s.commLanguagesKnown ? s.commLanguages.join(', ') : 'Confirm available languages'}</b></div><div><small>Class size / ratio</small><b>{s.ratio || 'Not published'}</b></div><div><small>Admission session</small><b>{s.sessionsVerified ? s.sessions.join(', ') : 'Confirm current session'}</b></div><div><small>Campus format</small><b>{(s.formats || []).join(', ') || 'Confirm with school'}</b></div></div>
           {s.feeNotes && <p className="fee-note"><b>Fee note:</b> {s.feeNotes}</p>}
           <div className="school-highlights">{(s.highlights || []).map(x => <span key={x}>✓ {x}</span>)}</div>
+          <div className="school-language-note"><b>Language:</b> {s.instruction || 'Confirm teaching and communication languages directly with the campus.'}</div>
         </div>
         <aside className="school-actions">
           <label className={'compare-toggle ' + (selected ? 'is-selected' : '')}><input type="checkbox" checked={selected} onChange={onCompare} disabled={!selected && false}/><span>{selected ? 'Added to compare' : 'Add to compare'}</span></label>
