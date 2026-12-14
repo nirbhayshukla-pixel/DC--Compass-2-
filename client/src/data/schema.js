@@ -11,7 +11,7 @@ export const CONSTRAINT_KEYS = Object.freeze([
 ]);
 
 const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
-const isISODate = value => typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
+const isISODate = value => { if (typeof value !== "string") return false; const date = new Date(value); return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value; };
 const err = (path, code, message) => ({ path, code, message });
 
 export function effectiveFactStatus(fact, asOf) {
