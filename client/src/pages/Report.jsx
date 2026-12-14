@@ -26,6 +26,15 @@ export default function Report({ session }) {
   const [board, setBoard] = useState('All pathways')
   const [compareIds, setCompareIds] = useState([])
   const boardOptions = ['All pathways', ...new Set(m.eligible.flatMap(x => x.s.boards || [curName(x.s.curriculum)]))]
+  const localityCounts = Object.entries(m.eligible.reduce((acc, item) => {
+    const key = item.s.locality || 'Not listed'
+    acc[key] = (acc[key] || 0) + 1
+    return acc
+  }, {})).sort((a, b) => b[1] - a[1])
+  const boardCounts = Object.entries(m.eligible.reduce((acc, item) => {
+    ;(item.s.boards || [curName(item.s.curriculum)]).forEach(name => { acc[name] = (acc[name] || 0) + 1 })
+    return acc
+  }, {})).sort((a, b) => b[1] - a[1])
   const visible = useMemo(() => m.eligible.filter(({s}) => {
     const q = query.trim().toLowerCase()
     const matchesText = !q || [s.name, s.locality, s.campus, s.address].join(' ').toLowerCase().includes(q)
@@ -80,6 +89,17 @@ export default function Report({ session }) {
 
       <section className="sec report-sec">
         <div className="report-section-heading"><div><span className="eyebrow">02 / THE LOCAL LANDSCAPE</span><h2>School profiles worth exploring.</h2><p className="muted">Use the filters, open the source links and select up to three campuses to compare.</p></div></div>
+        <div className="directory-visuals" data-reveal>
+          <article className="directory-chart-card">
+            <div className="directory-chart-head"><div><small>WHERE PROFILES ARE LOCATED</small><h3>Coverage by locality</h3></div><span>{m.eligible.length} campuses</span></div>
+            {localityCounts.length ? <div className="directory-bars">{localityCounts.map(([name, count]) => <div className="directory-bar-row" key={name}><span>{name}</span><div className="directory-bar-track"><i style={{ width: (count / Math.max(...localityCounts.map(x => x[1])) * 100) + '%' }} /></div><b>{count}</b></div>)}</div> : <p className="muted small">No campuses in the current shortlist.</p>}
+          </article>
+          <article className="directory-chart-card">
+            <div className="directory-chart-head"><div><small>PATHWAYS PUBLISHED BY CAMPUSES</small><h3>Curriculum mix</h3></div><span>Campus offerings</span></div>
+            {boardCounts.length ? <div className="directory-bars">{boardCounts.map(([name, count]) => <div className="directory-bar-row" key={name}><span>{name}</span><div className="directory-bar-track"><i style={{ width: (count / Math.max(...boardCounts.map(x => x[1])) * 100) + '%' }} /></div><b>{count}</b></div>)}</div> : <p className="muted small">No published pathways in the current shortlist.</p>}
+            <p className="directory-chart-note">A campus offering more than one pathway appears in more than one category. These are directory counts, not school ratings or rankings.</p>
+          </article>
+        </div>
         <div className="school-tools noprint">
           <label className="school-search"><span>⌕</span><input type="search" placeholder="Search school or locality" value={query} onChange={e => setQuery(e.target.value)} /></label>
           <label className="board-filter"><span>Curriculum</span><select value={board} onChange={e => setBoard(e.target.value)}>{boardOptions.map(b => <option key={b}>{b}</option>)}</select></label>
