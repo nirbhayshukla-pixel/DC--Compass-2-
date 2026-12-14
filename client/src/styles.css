@@ -647,3 +647,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:760px){.mascot-hero{min-height:390px;margin-top:4px}.mascot-hero-card{width:min(82%,320px)}.mascot-note-one{right:-1%;top:8%}.mascot-note-two{left:-1%;bottom:7%}}
 @media(max-width:480px){.mascot-hero{min-height:350px}.mascot-hero-card{width:78%}.mascot-float-note{padding:8px 10px;gap:7px}.mascot-float-note small{display:none}.mascot-note-one{right:-2%}.mascot-note-two{left:-2%}}
 @media(prefers-reduced-motion:reduce){.mascot-hero-card,.mascot-float-note{animation:none!important}}
+
+
+/* Evidence-led directory visualisations */
+.directory-visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 22px}
+.directory-chart-card{min-width:0;padding:22px;background:linear-gradient(145deg,#fff 0%,#f7faf6 100%);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-soft)}
+.directory-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+.directory-chart-head small{font-size:.65rem;font-weight:800;letter-spacing:.1em;color:var(--brand-bright)}
+.directory-chart-head h3{margin:6px 0 0;font-size:1.2rem;color:var(--ink)}
+.directory-chart-head>span{padding:6px 9px;border-radius:999px;background:var(--surface-soft);color:var(--muted);font-size:.68rem;font-weight:700;white-space:nowrap}
+.directory-bars{display:grid;gap:14px}
+.directory-bar-row{display:grid;grid-template-columns:minmax(72px,104px) minmax(40px,1fr) 22px;align-items:center;gap:10px}
+.directory-bar-row>span{font-size:.76rem;font-weight:650;color:#52665c;overflow-wrap:anywhere}
+.directory-bar-track{height:9px;border-radius:999px;background:#e8eee8;overflow:hidden}
+.directory-bar-track i{display:block;height:100%;min-width:3px;border-radius:999px;background:linear-gradient(90deg,#174b40,#6da98a);transition:width .75s cubic-bezier(.2,.7,.2,1)}
+.directory-bar-row>b{font-size:.8rem;font-variant-numeric:tabular-nums;color:var(--brand);text-align:right}
+.directory-chart-note{margin:16px 0 0;color:var(--muted);font-size:.7rem;line-height:1.55}
+@media(max-width:760px){.directory-visuals{grid-template-columns:1fr}.directory-chart-card{padding:18px}}
+@media(prefers-reduced-motion:reduce){.directory-bar-track i{transition:none}}
