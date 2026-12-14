@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite client",
     "build": "vite build client",
-    "preview": "vite preview client"
+    "preview": "vite preview client",
+    "test:engine": "node --test client/test/*.test.js"
   },
   "dependencies": {
     "react": "^18.3.1",
