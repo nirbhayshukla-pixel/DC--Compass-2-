@@ -1,8 +1,9 @@
+import { useMemo, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { getFamily, getSchools } from '../store'
 import { qById, DOMAINS, RATING_LABELS, curName, CURRICULA } from '../data/meta'
-import { runMatch, coverage, confidence, visitChecklist, allIn, DEMO_SCORE_NOTE } from '../logic'
-import { Donut, Ring, PALETTE } from '../components/ui'
+import { runMatch, coverage, confidence, visitChecklist, allIn } from '../logic'
+import { Donut, PALETTE } from '../components/ui'
 
 const inr = n => '₹' + Number(n).toLocaleString('en-IN')
 const A = (ans, id) => { const a = ans[id]; if (!a || a.miss) return null; return Array.isArray(a.v) ? a.v.join(', ') : a.v }
@@ -18,146 +19,123 @@ export default function Report({ session }) {
   const loc = ans.A03?.v
   const c25 = ans.C25 && !ans.C25.miss ? qById.C25.options.map((o, i) => ({ label: o, value: ans.C25.v[i] })).filter(x => x.value > 0) : []
   const c08 = ans.C08 && !ans.C08.miss ? ans.C08.v : null
-  const top = m.eligible[0]
   const pathways = CURRICULA.map(c => ({ ...c, n: m.eligible.filter(x => x.s.curriculum === c.id).length })).filter(c => c.n)
+  const [query, setQuery] = useState('')
+  const [board, setBoard] = useState('All pathways')
+  const [compareIds, setCompareIds] = useState([])
+  const boardOptions = ['All pathways', ...new Set(m.eligible.flatMap(x => x.s.boards || [curName(x.s.curriculum)]))]
+  const visible = useMemo(() => m.eligible.filter(({s}) => {
+    const q = query.trim().toLowerCase()
+    const matchesText = !q || [s.name, s.locality, s.campus, s.address].join(' ').toLowerCase().includes(q)
+    const matchesBoard = board === 'All pathways' || (s.boards || [curName(s.curriculum)]).includes(board)
+    return matchesText && matchesBoard
+  }), [m.eligible, query, board])
+  const selected = schools.filter(s => compareIds.includes(s.id))
+  const toggleCompare = id => setCompareIds(current => current.includes(id) ? current.filter(x => x !== id) : current.length < 3 ? [...current, id] : current)
 
   return (
-    <div className="wrap" style={{ paddingBottom: 40 }}>
-      <div className="rep-head">
+    <div className="wrap report-page">
+      <div className="rep-head report-hero">
         <div style={{ flex: 1, minWidth: 260 }}>
-          <span className="pill">Demo report · sample schools</span>
-          <h1 style={{ margin: '12px 0 4px', fontSize: 'clamp(1.9rem,4vw,2.6rem)' }}>School Navigator report</h1>
+          <span className="eyebrow">YOUR FAMILY'S SCHOOL DISCOVERY REPORT</span>
+          <h1>Good decisions begin with better questions.</h1>
           <p className="muted">{session.label} · Admission {ans.A02?.v || '—'} · {loc ? `${loc.locality}, ${loc.city}` : 'location not given'} · {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
         </div>
-        <div className="noprint" style={{ display: 'flex', gap: 8 }}>
+        <div className="noprint report-actions">
           <Link to="/app/questions" className="btn ghost sm">Edit answers</Link>
-          <button className="btn sm" onClick={() => window.print()}>Print / save as PDF</button>
+          <button className="btn sm" onClick={() => window.print()}>Save report as PDF ↗</button>
         </div>
       </div>
 
-      <div className="notice">This is a <b>demonstration report</b>, not a production recommendation or a ranking of schools. Every school record and rating below is <b>fictional sample data</b>; do not use it to make an admission decision.</div>
-
-      <div className="grid3">
-        <div className="card stat"><b>{m.eligible.length}</b>campuses meet all your hard filters</div>
-        <div className="card stat"><b>{top ? top.s.name.split(' ').slice(0, 2).join(' ') : '—'}</b>strongest fit on your priorities{top ? ` (${top.fit ?? '—'} demo fit)` : ''}</div>
-        <div className="card stat"><b>{cov.pct}%</b>of your answers used ({cov.answered} of {cov.eligible})</div>
+      <div className="report-intro">
+        <div><span className="eyebrow">YOUR SEARCH AREA</span><h2>{loc?.locality || 'Pune + PCMC'}<span> / Maharashtra</span></h2><p>We have assembled real school profiles from the PCMC area using official school and board sources. This is a discovery shortlist, not a school ranking or admission recommendation.</p></div>
+        <div className="report-intro-stamp"><span>DC</span><small>LOCAL<br/>SCHOOL<br/>GUIDE</small></div>
       </div>
 
-      {/* 1 priorities */}
-      <section className="sec">
-        <h2><span className="num">1</span>What matters most to you</h2>
+      <div className="report-stat-grid">
+        <div className="report-stat"><small>LOCAL PROFILES</small><b>{m.eligible.length}</b><span>schools to explore</span></div>
+        <div className="report-stat"><small>QUALITY SCORES</small><b>—</b><span>not invented or inferred</span></div>
+        <div className="report-stat"><small>FAMILY ANSWERS</small><b>{cov.pct}%</b><span>{cov.answered} of {cov.eligible} answered</span></div>
+        <div className="report-stat"><small>COMPARISON</small><b>{compareIds.length}/3</b><span>campuses selected</span></div>
+      </div>
+
+      <div className="notice report-notice"><b>How to read this report.</b> School names, programme details and affiliation references are drawn from published sources linked in each profile. Fees, admissions, transport routes, age rules, safeguarding documents and seat availability must be reconfirmed directly with the campus. No parent reviews or Google star ratings are represented as verified evidence.</div>
+
+      <section className="sec report-sec">
+        <div className="report-section-heading"><div><span className="eyebrow">01 / YOUR FAMILY</span><h2>Your priorities, in one place.</h2></div><Link to="/app/questions" className="text-action noprint">Review answers ↗</Link></div>
         <div className="grid2">
-          <div className="card" style={{ display: 'flex', gap: 22, alignItems: 'center', flexWrap: 'wrap' }}>
-            {c25.length ? <>
-              <Donut data={c25} />
-              <div className="legend" style={{ flex: 1, minWidth: 200 }}>{c25.map((x, i) => <div key={x.label}><i style={{ background: PALETTE[qById.C25.options.indexOf(x.label) % PALETTE.length] }} />{x.label}<b>{x.value}</b></div>)}</div>
-            </> : <p className="muted">You skipped the priority allocation, so schools are compared with equal weight on every area.</p>}
+          <div className="card priority-card">
+            <h3>What matters most to you</h3>
+            {c25.length ? <div className="priority-visual"><Donut data={c25} size={154}/><div className="legend">{c25.map((x, i) => <div key={x.label}><i style={{ background: PALETTE[qById.C25.options.indexOf(x.label) % PALETTE.length] }} />{x.label}<b>{x.value}</b></div>)}</div></div> : <p className="muted">You skipped the priority allocation. Review the questionnaire to add your own weighting.</p>}
           </div>
           <div className="card">
             <h3>In your words</h3>
-            {c08 && <><p className="small muted" style={{ margin: '0 0 4px' }}>Classroom time you’d prefer</p><div className="stack"><i style={{ width: c08[0] + '%', background: PALETTE[0] }} /><i style={{ width: c08[1] + '%', background: PALETTE[1] }} /></div><p className="small">{c08[0]}% teacher-guided · {c08[1]}% independent / small-group exploration</p></>}
-            <div className="qa" style={{ gridTemplateColumns: '1fr', marginTop: 6 }}>
-              {['C01', 'C07', 'C09', 'C22'].map(id => A(ans, id) && <div key={id}><small>{qById[id].text}</small>{A(ans, id)}</div>)}
-            </div>
+            {c08 && <><p className="small muted">Preferred classroom balance</p><div className="stack"><i style={{ width: c08[0] + '%', background: PALETTE[0] }} /><i style={{ width: c08[1] + '%', background: PALETTE[1] }} /></div><p className="small">{c08[0]}% teacher-guided · {c08[1]}% independent / small-group exploration</p></>}
+            <div className="qa report-answers">{['C01', 'C07', 'C09', 'C22'].map(id => A(ans, id) && <div key={id}><small>{qById[id].text}</small>{A(ans, id)}</div>)}</div>
           </div>
         </div>
       </section>
 
-      {/* 2 child */}
-      <section className="sec">
-        <h2><span className="num">2</span>Your child, as you described them</h2>
-        <div className="card">
-          <p className="muted small">Your own observations from the last 3–6 months, repeated back. They are <b>not scored</b> and do not label or rate your child. We use them only to suggest visit questions.</p>
-          <div className="qa">{['B01', 'B02', 'B05', 'B06', 'B03', 'B04'].map(id => <div key={id}><small>{qById[id].text}</small>{A(ans, id) || <span className="muted">Not answered / varies</span>}</div>)}</div>
+      <section className="sec report-sec">
+        <div className="report-section-heading"><div><span className="eyebrow">02 / THE LOCAL LANDSCAPE</span><h2>School profiles worth exploring.</h2><p className="muted">Use the filters, open the source links and select up to three campuses to compare.</p></div></div>
+        <div className="school-tools noprint">
+          <label className="school-search"><span>⌕</span><input type="search" placeholder="Search school or locality" value={query} onChange={e => setQuery(e.target.value)} /></label>
+          <label className="board-filter"><span>Curriculum</span><select value={board} onChange={e => setBoard(e.target.value)}>{boardOptions.map(b => <option key={b}>{b}</option>)}</select></label>
+          <span className="result-count">{visible.length} of {m.eligible.length} profiles</span>
         </div>
+        {visible.map((it, i) => <SchoolCard key={it.s.id} it={it} index={i + 1} ans={ans} cov={cov} selected={compareIds.includes(it.s.id)} onCompare={() => toggleCompare(it.s.id)} />)}
+        {!visible.length && <div className="card empty-state"><h3>No school profiles match those filters.</h3><p>Try another locality or choose “All pathways”.</p><button className="btn ghost sm" onClick={() => { setQuery(''); setBoard('All pathways') }}>Clear filters</button></div>}
+        {m.excluded.length > 0 && <details className="excluded-list"><summary>Profiles not included in this shortlist ({m.excluded.length})</summary>{m.excluded.map(({s,why})=><p key={s.id}><b>{s.name}</b> — {why.join(' ')}</p>)}</details>}
       </section>
 
-      {/* 3 shortlist */}
-      <section className="sec">
-        <h2><span className="num">3</span>Your shortlist</h2>
-        {!m.eligible.length && <div className="card"><p>No campus meets every one of your hard filters. See “Not shown” below to see which filter removed each one, then consider relaxing the budget, format or language.</p></div>}
-        {m.eligible.map((it, i) => <SchoolCard key={it.s.id} it={it} rank={i + 1} ans={ans} cov={cov} />)}
-        {m.stretch.length > 0 && <>
-          <h3 style={{ marginTop: 30 }}>Stretch options <span className="pill">over your budget</span></h3>
-          <p className="muted small">You asked to see over-budget schools separately. Check every compulsory charge before considering them.</p>
-          {m.stretch.map(it => <SchoolCard key={it.s.id} it={it} ans={ans} cov={cov} stretch />)}
-        </>}
-        {m.hiddenOver > 0 && <div className="notice">{m.hiddenOver} over-budget campus{m.hiddenOver > 1 ? 'es are' : ' is'} hidden because you asked to be asked first. Change your answer to D04 to see them.</div>}
-      </section>
-
-      {/* 4 pathways */}
-      {pathways.length > 0 && <section className="sec">
-        <h2><span className="num">4</span>Curriculum pathways in your shortlist</h2>
-        <div className="card">
-          <div className="chips" style={{ marginBottom: 12 }}>{pathways.map(p => <span key={p.id} style={{ display: 'inline-block', padding: '8px 14px', borderRadius: 99, background: 'var(--soft)', color: 'var(--green)', fontWeight: 600, fontSize: '.9rem' }}>{p.name} · {p.n} campus{p.n > 1 ? 'es' : ''}</span>)}</div>
-          <p className="muted small" style={{ margin: 0 }}>A board or programme is not a school. The same curriculum can be taught very differently from campus to campus, so always judge the campus you visit, not just its label.</p>
+      {selected.length > 0 && <section className="sec compare-section" id="compare">
+        <div className="report-section-heading"><div><span className="eyebrow">03 / SIDE-BY-SIDE</span><h2>Your comparison board.</h2><p className="muted">A practical comparison of published facts — unknowns remain visible.</p></div><button className="btn ghost sm noprint" onClick={() => setCompareIds([])}>Clear selection</button></div>
+        <div className="compare-grid">
+          {selected.map(s => <article className="compare-card" key={s.id}><small>{s.locality}</small><h3>{s.name}</h3><b>{(s.boards || [curName(s.curriculum)]).join(' · ')}</b><p>{s.grades}</p><div className="compare-fact"><span>Annual fees</span><strong>Confirm with school</strong></div><div className="compare-fact"><span>Safety evidence</span><strong>Not reviewed here</strong></div><div className="compare-fact"><span>Age / seats</span><strong>Confirm by grade</strong></div><a href={s.website} target="_blank" rel="noreferrer">Official campus page ↗</a></article>)}
         </div>
       </section>}
 
-      {/* 5 excluded */}
-      {m.excluded.length > 0 && <section className="sec">
-        <h2><span className="num">5</span>Not shown, and why</h2>
-        <div className="card">{m.excluded.map(({ s, why }) => <div key={s.id} style={{ padding: '10px 0', borderBottom: '1px solid var(--line)' }}><b>{s.name}</b> <span className="muted small">· {s.locality}</span>{why.map((w, i) => <div key={i} className="small muted">• {w}</div>)}</div>)}</div>
-      </section>}
+      <section className="sec report-sec">
+        <div className="report-section-heading"><div><span className="eyebrow">04 / YOUR CHILD</span><h2>Observations to take into the conversation.</h2></div></div>
+        <div className="card"><p className="muted small">Your observations are repeated back, not scored. Use them to discuss settling-in support and teaching approach with each school.</p><div className="qa">{['B01', 'B02', 'B05', 'B06', 'B03', 'B04'].map(id => <div key={id}><small>{qById[id].text}</small>{A(ans, id) || <span className="muted">Not answered / varies</span>}</div>)}</div></div>
+      </section>
 
-      {/* 6 next */}
-      <section className="sec">
-        <h2><span className="num">6</span>Next steps</h2>
-        <div className="card">
-          <ol style={{ margin: 0, paddingLeft: 20, lineHeight: 1.9 }}>
-            <li>Visit your top 2–3 campuses with the checklists above.</li>
-            <li>Ask each school to confirm the Class 1 age cut-off and the full annual fee in writing.</li>
-            <li>Compare notes together. Where you disagree, that’s a conversation, not an error.</li>
-            {ans.D07?.v?.startsWith('Yes') && <li>You indicated that you may want a private conversation about support needs. This demo does not send a contact request; a staffed follow-up process must be in place before this can be offered in a live service.</li>}
-          </ol>
-          <p className="muted small" style={{ margin: '16px 0 0' }}>{DEMO_SCORE_NOTE}</p>
-        </div>
+      <section className="sec report-sec">
+        <div className="report-section-heading"><div><span className="eyebrow">05 / VISIT PREPARATION</span><h2>Make every school visit count.</h2></div></div>
+        <div className="visit-grid">{m.eligible.slice(0,3).map(it => <article className="visit-card" key={it.s.id}><small>{it.s.locality}</small><h3>{it.s.name}</h3><ul>{visitChecklist(ans, it).slice(0,5).map((q,i)=><li key={i}>{q}</li>)}</ul><a href={it.s.mapUrl} target="_blank" rel="noreferrer">Open in Google Maps ↗</a></article>)}</div>
+      </section>
+
+      <section className="sec report-sec">
+        <div className="report-section-heading"><div><span className="eyebrow">06 / NEXT STEPS</span><h2>Before you decide.</h2></div></div>
+        <div className="card next-steps-card"><ol><li>Shortlist two or three campuses that fit your geography and preferred pathway.</li><li>Request the current fee circular for your exact grade and academic session, including one-time and compulsory charges.</li><li>Confirm grade availability, age cut-off, admission dates and seat availability directly with the school.</li><li>Ask for current recognition, building, fire and safeguarding documents; this report has not independently audited them.</li><li>Visit the campus and compare the actual classroom experience, not just the board label.</li></ol><p className="muted small">This is an informational product demonstration. It does not submit enquiries, reserve visits or contact schools on your behalf.</p></div>
       </section>
     </div>
   )
 }
 
-function SchoolCard({ it, rank, ans, cov, stretch }) {
-  const { s } = it, conf = confidence(cov, it)
+function SchoolCard({ it, index, ans, cov, selected, onCompare }) {
+  const { s } = it
+  const fee = allIn(s)
+  const status = s.safetyVerified === true ? 'Safety evidence reviewed' : 'Safety evidence not reviewed'
   return (
-    <div className="card school">
-      <div className="hd">
-        {rank ? <div className="rank">{rank}</div> : <div className="rank" style={{ background: 'var(--amber)', color: '#3a2800' }}>+</div>}
-        <div style={{ flex: 1, minWidth: 220 }}>
-          <h3 style={{ margin: 0 }}>{s.name}</h3>
-          <div className="muted small">{s.campus === s.locality || !s.locality ? s.campus : `${s.campus}, ${s.locality}`} · {curName(s.curriculum)}</div>
-          <div className="badge-row">
-            {s.partner && <span className="pill">Partner school</span>}
-            {s.demo && <span className="pill n">Sample data</span>}
-            <span className={'pill ' + confCls[conf]}>{conf} coverage</span>
-          </div>
-        </div>
-        <div style={{ textAlign: 'center' }}><Ring value={it.fit} /><div className="small muted">demo fit</div></div>
+    <article className="card school real-school-card">
+      <div className="real-school-top">
+        <div className="school-monogram">{s.name.split(' ').map(w => w[0]).slice(0,3).join('')}</div>
+        <div className="real-school-title"><div className="badge-row"><span className="pill g">PCMC · {s.locality}</span><span className="pill n">Source-linked profile</span><span className="pill">{status}</span></div><h3>{s.name}</h3><p>{s.address}</p></div>
+        <div className="school-pathway"><small>Published pathway</small><b>{(s.boards || [curName(s.curriculum)]).join(' · ')}</b><small>{s.affiliation}</small></div>
       </div>
-      <div className="body">
-        <div>
-          <dl className="kv">
-            <dt>Annual cost</dt><dd><b>{inr(allIn(s))}</b> <span className="muted">tuition + compulsory, {s.feeYear}</span></dd>
-            <dt>Also budget for</dt><dd>Transport {inr(s.transport)}/yr if needed</dd>
-            <dt>Age check</dt><dd>{it.ageStatus}</dd>
-            <dt>Language</dt><dd>{s.instruction}</dd>
-            <dt>Class size</dt><dd>{s.ratio}</dd>
-            <dt>Approach</dt><dd>{s.pedagogy}</dd>
-            <dt>Last checked</dt><dd>{s.lastVerified}</dd>
-          </dl>
-          {stretch && <p className="small" style={{ color: '#8a5a00', marginTop: 10 }}>Above your stated budget.</p>}
+      <div className="real-school-content">
+        <div className="school-overview"><p>{s.pedagogy}</p><div className="school-fact-grid"><div><small>Grades</small><b>{s.grades}</b></div><div><small>Annual fees</small><b>{fee == null ? 'Not verified for this session' : inr(fee)}</b></div><div><small>Transport</small><b>{s.transportAvail == null ? 'Ask about your route' : s.transportAvail ? 'Available' : 'Not available'}</b></div><div><small>Age eligibility</small><b>Confirm for your grade</b></div></div>
+          {s.feeNotes && <p className="fee-note"><b>Fee note:</b> {s.feeNotes}</p>}
+          <div className="school-highlights">{(s.highlights || []).map(x => <span key={x}>✓ {x}</span>)}</div>
         </div>
-        <div>
-          <p className="small" style={{ fontWeight: 600, marginBottom: 8 }}>Documented evidence by area</p>
-          {DOMAINS.map(d => { const v = s.ratings[d.key]; return (
-            <div key={d.key} className={'dom' + (v == null ? ' na' : '')}>
-              <div className="row"><span>{d.label}</span><span>{v == null ? 'Not assessed' : RATING_LABELS[v]}</span></div>
-              <div className="seg">{[1, 2, 3, 4, 5].map(n => <i key={n} className={v >= n ? 'f' : ''} />)}</div>
-            </div>) })}
-          <p className="small muted" style={{ margin: '8px 0 0' }}>Sample ratings are present for {it.evidencePct}% of the weighted areas. This is data completeness, not verified school quality.</p>
-        </div>
+        <aside className="school-actions">
+          <label className={'compare-toggle ' + (selected ? 'is-selected' : '')}><input type="checkbox" checked={selected} onChange={onCompare} disabled={!selected && false}/><span>{selected ? 'Added to compare' : 'Add to compare'}</span></label>
+          <a className="btn sm" href={s.website} target="_blank" rel="noreferrer">Official website ↗</a>
+          <a className="btn ghost sm" href={s.mapUrl} target="_blank" rel="noreferrer">Google Maps ↗</a>
+        </aside>
       </div>
-      <details><summary>Your visit checklist for this campus</summary><ul>{visitChecklist(ans, it).map((t, i) => <li key={i} className="small">{t}</li>)}</ul></details>
-    </div>
+      <details className="school-sources"><summary>Sources and what to verify</summary><p>{s.sourceNote}</p><ul>{(s.sources || []).map(src => <li key={src.url}><a href={src.url} target="_blank" rel="noreferrer">{src.label} ↗</a></li>)}</ul><p className="small muted">Last profile review: 14 December 2026. School information can change; contact the campus before relying on it.</p></details>
+    </article>
   )
 }
