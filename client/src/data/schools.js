@@ -4,8 +4,10 @@
 const emptyRatings = { pedagogy: null, language: null, pastoral: null, enrichment: null, pathway: null, culture: null }
 const common = {
   formats: ['Day school'],
-  commLanguages: ['English'],
-  sessions: ['2027–28', '2028–29'],
+  commLanguages: [],
+  commLanguagesKnown: false,
+  sessions: [],
+  sessionsVerified: false,
   minAge: null,
   cutoffMonth: 7,
   cutoffDay: 31,
