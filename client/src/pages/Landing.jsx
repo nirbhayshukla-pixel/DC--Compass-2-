@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Mascot from '../components/Mascot'
 
 const schools = [
   { name: 'Elpro International School', area: 'Chinchwad', board: 'CBSE · Cambridge · IB', note: 'Multi-pathway campus' },
@@ -28,19 +29,14 @@ export default function Landing() {
             </div>
             <div className="hero-proof"><span><b>01</b> Parent-led</span><span><b>02</b> Local-first</span><span><b>03</b> Evidence-visible</span></div>
           </div>
-          <div className="hero-art editorial-art" aria-label="Illustration of a parent comparing school pathways">
-            <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-            <div className="art-sun" />
-            <div className="art-card art-card-main">
-              <div className="art-card-top"><span className="art-dot" /> YOUR FAMILY'S SHORTLIST <span className="art-more">✳</span></div>
-              <div className="art-compass"><span>✳</span></div>
-              <div className="art-card-title">A good fit<br /><em>starts with you.</em></div>
-              <div className="art-lines"><i /><i /><i /></div>
-              <div className="art-chip-row"><b>Learning</b><b>Language</b><b>Location</b></div>
+          <div className="hero-art mascot-hero" aria-label="Dream Catalyzer mascot welcoming families">
+            <div className="mascot-glow" />
+            <div className="mascot-hero-card">
+              <Mascot className="dc-mascot-hero" />
+              <span className="mascot-caption"><b>One step at a time.</b><small>Find the learning path that fits.</small></span>
             </div>
-            <div className="art-note note-top"><span>↗</span><div><b>Real local schools</b><small>Explore the campus facts</small></div></div>
-            <div className="art-note note-bottom"><span>✓</span><div><b>Clear next steps</b><small>Know what to ask next</small></div></div>
-            <div className="art-asterisk">✳</div>
+            <div className="mascot-float-note mascot-note-one"><span>✦</span><div><b>Explore with curiosity</b><small>Boards, schools and choices</small></div></div>
+            <div className="mascot-float-note mascot-note-two"><span>✓</span><div><b>Choose with clarity</b><small>Facts first. Family always.</small></div></div>
           </div>
         </section>
 
