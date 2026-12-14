@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 export const Logo = ({ size = 34 }) => (
   <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
@@ -9,19 +10,22 @@ export const Logo = ({ size = 34 }) => (
   </svg>
 )
 export function Topbar({ session, onLogout }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = () => setMenuOpen(false)
   return (
     <header className="top top-v2"><div className="wrap">
       <Link to="/" className="brand"><Logo /><span><b>School Navigator</b><small>by Dream Catalyzer</small></span></Link>
-      <nav className="top-nav" aria-label="Main navigation">
-        <Link to="/boards">Boards & curricula</Link>
-        <Link to="/#school-directory">School discovery</Link>
+      <button className="mobile-menu-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(open => !open)}><span /><span /><span /></button>
+      <nav id="primary-navigation" className={`top-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+        <Link to="/boards" onClick={closeMenu}>Boards & curricula</Link>
+        <Link to="/#school-directory" onClick={closeMenu}>School discovery</Link>
       </nav>
       <span className="top-location">PILOT · PUNE + PCMC</span>
       <span className="spacer" />
-      {session && <Link className="top-workspace" to={session.role === 'admin' ? '/admin' : '/app'}>{session.role === 'admin' ? 'Data workspace' : 'My workspace'} <span>↗</span></Link>}
+      {session && <Link onClick={closeMenu} className="top-workspace" to={session.role === 'admin' ? '/admin' : '/app'}>{session.role === 'admin' ? 'Data workspace' : 'My workspace'} <span>↗</span></Link>}
       {session && <span className="small muted top-user">{session.role === 'admin' ? 'School data team' : session.label}</span>}
-      {session && <button className="btn ghost sm" onClick={onLogout}>Sign out</button>}
-      {!session && <Link to="/login" className="top-cta">Get started <span>→</span></Link>}
+      {session && <button className="btn ghost sm" onClick={() => { closeMenu(); onLogout() }}>Sign out</button>}
+      {!session && <Link to="/login" onClick={closeMenu} className="top-cta">Get started <span>→</span></Link>}
     </div></header>
   )
 }
