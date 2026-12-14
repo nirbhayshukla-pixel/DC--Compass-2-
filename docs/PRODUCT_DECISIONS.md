@@ -4,7 +4,7 @@ This document separates current implementation facts from decisions that are pro
 
 | Topic | Working decision | Status |
 |---|---|---|
-| Pilot geography | Pune + PCMC | Provisional; confirm with client |
+| Pilot geography | Pune + PCMC | Confirmed first launch and pilot region (14 Dec 2026) |
 | Grade coverage | Nursery / early years through Class 12 | Provisional; design grade-specific rules |
 | School dataset | Fictional demo records only | Required until evidence-backed records are approved |
 | Safety / recognition | Unknown schools appear in a separate “not yet verified” group, not recommended | Recommended product policy |
@@ -28,7 +28,7 @@ This document separates current implementation facts from decisions that are pro
 For the prototype, a school with unverified baseline safety or legal recognition must not be included in the recommended shortlist. Show it separately with the exact unknown check and an action such as “Ask the school for current documentation.” Do not label it unsafe unless there is verified evidence supporting that statement. A verified failure of a mandatory baseline check may be excluded with a factual reason.
 
 ## Confirm before public launch
-- Pilot geography and whether the first release should include nearby satellite areas.
+- Confirm precise Pune + PCMC locality boundaries and whether nearby satellite areas should be included in the first release.
 - Age/grade coverage, admission cycles and cut-off rules by jurisdiction.
 - What “recognition”, “safety verified” and “inclusion support” mean operationally, and who is qualified to verify each.
 - Which school facts can be shown publicly and what evidence may be shared.
