@@ -85,8 +85,8 @@ export function runMatch(ans, schools) {
     if (!openFormat && !s.formats.some(f => formats.includes(f))) why.push('Offers none of the school formats you would consider.')
     const missingLang = s.commLanguagesKnown === true ? needLangs.filter(l => !s.commLanguages.includes(l)) : []
     if (missingLang.length) why.push(`Cannot yet communicate with parents in ${missingLang.join(', ')}.`)
-    if (must.includes('Transport available') && !s.transportAvail) why.push('No school transport (you marked transport as a must-have).')
-    if (must.includes('Specific accessibility or learning support') && !s.inclusion) why.push('No verified accessibility or learning support (you marked it a must-have).')
+    if (must.includes('Transport available') && s.transportAvail === false) why.push('No school transport (you marked transport as a must-have).')
+    if (must.includes('Specific accessibility or learning support') && s.inclusion === false) why.push('No verified accessibility or learning support (you marked it a must-have).')
 
     const cost = allIn(s)
     let overBudget = false
